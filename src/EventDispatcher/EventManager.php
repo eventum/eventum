@@ -30,7 +30,7 @@ class EventManager
             if ($notifyDeprecated) {
                 trigger_deprecation('eventum/eventum', '3.10.2', 'Method "%s::%s" is deprecated', self::class, __METHOD__);
             }
-            $dispatcher = ServiceContainer::get(EventDispatcherInterface::class);
+            $dispatcher = ServiceContainer::getEventDispatcher();
         }
 
         return $dispatcher;
@@ -49,6 +49,6 @@ class EventManager
     {
         trigger_deprecation('eventum/eventum', '3.10.2', 'Method "%s::%s" is deprecated, use ServiceContainer::dispatch', self::class, __METHOD__);
 
-        return self::getEventDispatcher(false)->dispatch($event ?? new Event(), $eventName);
+        return ServiceContainer::getEventDispatcher()->dispatch($event ?? new Event(), $eventName);
     }
 }
