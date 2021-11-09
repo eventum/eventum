@@ -49,11 +49,11 @@ mix.scripts([
     'node_modules/jquery-ui/ui/tabbable.js',
 
     'node_modules/jquery-ui/ui/data.js',
-    'node_modules/jquery-ui/ui/jquery-1-7.js',
+    'node_modules/jquery-ui/ui/jquery-patch.js',
+    'node_modules/jquery-ui/ui/vendor/jquery-color/jquery.color.js',
     'node_modules/jquery-ui/ui/ie.js',
 
     'node_modules/jquery-ui/ui/disable-selection.js',
-    'node_modules/jquery-ui/ui/escape-selector.js',
     'node_modules/jquery-ui/ui/form.js',
     'node_modules/jquery-ui/ui/form-reset-mixin.js',
     'node_modules/jquery-ui/ui/labels.js',
