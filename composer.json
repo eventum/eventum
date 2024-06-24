@@ -51,7 +51,7 @@
         "laminas/laminas-servicemanager": "^3.4",
         "league/commonmark": "^1.5.4",
         "league/flysystem": "^1.0",
-        "league/html-to-markdown": "^4.8",
+        "league/html-to-markdown": "^5.1.1",
         "liberationfonts/liberation-fonts": "*",
         "monolog/monolog": "^1.22.0",
         "ocramius/lazy-property": "^1.0",
