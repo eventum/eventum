@@ -11,6 +11,8 @@
  * that were distributed with this source code.
  */
 
+use Eventum\ServiceContainer;
+
 class AuthCookie
 {
     /**
@@ -43,6 +45,7 @@ class AuthCookie
             $email = $user;
         }
 
+        $permanent = (bool)$permanent;
         $cookie = self::generateAuthCookie($email, $permanent);
         $config = Setup::getAuthCookie();
 
@@ -79,12 +82,20 @@ class AuthCookie
     public static function hasAuthCookie(): bool
     {
         $cookie = self::getDecodedCookie(Setup::getAuthCookie()['name']);
-        if (!$cookie || empty($cookie['email']) || empty($cookie['hash'])) {
+        if (!$cookie || !isset($cookie['email'], $cookie['login_time'], $cookie['permanent'], $cookie['hash']) ||
+            !is_string($cookie['email']) || $cookie['email'] === '' ||
+            !is_int($cookie['login_time']) || !is_bool($cookie['permanent']) || !is_string($cookie['hash'])) {
             return false;
         }
 
-        $hash = self::generateHash($cookie['login_time'], $cookie['email']);
-        if ($cookie['hash'] !== $hash) {
+        $now = time();
+        if ($cookie['login_time'] <= 0 || $cookie['login_time'] > $now ||
+            $now - $cookie['login_time'] >= ServiceContainer::getConfig()['cookie_expire']) {
+            return false;
+        }
+
+        $hash = self::generateHash($cookie['login_time'], $cookie['email'], $cookie['permanent']);
+        if (!hash_equals($hash, $cookie['hash'])) {
             return false;
         }
 
@@ -161,7 +172,7 @@ class AuthCookie
             'email' => $email,
             'login_time' => $time,
             'permanent' => $permanent,
-            'hash' => self::generateHash($time, $email),
+            'hash' => self::generateHash($time, $email, $permanent),
         ];
 
         return base64_encode(serialize($cookie));
@@ -190,11 +201,11 @@ class AuthCookie
      * name.
      *
      * @param   string $cookie_name The name of the cookie to check for
-     * @return  array The unserialized contents of the cookie
+     * @return array|null The unserialized contents of the cookie
      */
     private static function getDecodedCookie(string $cookie_name): ?array
     {
-        if (empty($_COOKIE[$cookie_name])) {
+        if (empty($_COOKIE[$cookie_name]) || !is_string($_COOKIE[$cookie_name])) {
             return null;
         }
         $data = base64_decode($_COOKIE[$cookie_name], true);
@@ -202,18 +213,21 @@ class AuthCookie
             return null;
         }
 
-        return Misc::unserialize($data);
+        $cookie = @Misc::unserialize($data);
+
+        return is_array($cookie) ? $cookie : null;
     }
 
     /**
-     * Generate hash based on time and email
+     * Authenticate the cookie fields using a canonical, typed payload.
      *
      * @param int $time
      * @param string $email
+     * @param bool $permanent
      * @return string
      */
-    private static function generateHash($time, $email): string
+    private static function generateHash($time, $email, $permanent): string
     {
-        return md5(Auth::privateKey() . $time . $email);
+        return hash_hmac('sha256', serialize([$time, $email, $permanent]), Auth::privateKey());
     }
 }
