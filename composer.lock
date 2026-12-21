@@ -3418,16 +3418,16 @@
         },
         {
             "name": "phpxmlrpc/phpxmlrpc",
-            "version": "4.11.6",
+            "version": "4.11.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/gggeek/phpxmlrpc.git",
-                "reference": "30a5d27510c529bd80a0b93f335e1cdf1b501183"
+                "reference": "95cf309a4baa366a02bdd9d1220d6a17fc9271ff"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/gggeek/phpxmlrpc/zipball/30a5d27510c529bd80a0b93f335e1cdf1b501183",
-                "reference": "30a5d27510c529bd80a0b93f335e1cdf1b501183",
+                "url": "https://api.github.com/repos/gggeek/phpxmlrpc/zipball/95cf309a4baa366a02bdd9d1220d6a17fc9271ff",
+                "reference": "95cf309a4baa366a02bdd9d1220d6a17fc9271ff",
                 "shasum": ""
             },
             "require": {
@@ -3473,9 +3473,9 @@
             ],
             "support": {
                 "issues": "https://github.com/gggeek/phpxmlrpc/issues",
-                "source": "https://github.com/gggeek/phpxmlrpc/tree/4.11.6"
+                "source": "https://github.com/gggeek/phpxmlrpc/tree/4.11.7"
             },
-            "time": "2026-10-26T19:03:59+00:00"
+            "time": "2026-12-17T23:53:05+00:00"
         },
         {
             "name": "pimple/pimple",
