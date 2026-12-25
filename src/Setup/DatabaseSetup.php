@@ -247,15 +247,18 @@ class DatabaseSetup
 
     private function createUser(string $db_name, string $user, string $password): void
     {
-        if ($this->userExists($user)) {
-            return;
+        if (!$this->userExists($user)) {
+            $this->conn->query(
+                "CREATE USER ?@'%' IDENTIFIED BY ?",
+                [$user, $password]
+            );
         }
 
         $permissions = 'SELECT, UPDATE, DELETE, INSERT, ALTER, DROP, CREATE, INDEX';
         $stmt
-            = "GRANT {$permissions} ON `{$db_name}`.* TO ?@'%' IDENTIFIED BY ?";
+            = "GRANT {$permissions} ON `{$db_name}`.* TO ?@'%'";
         try {
-            $this->conn->query($stmt, [$user, $password]);
+            $this->conn->query($stmt, [$user]);
         } catch (DatabaseException $e) {
             throw new RuntimeException($e->getMessage());
         }
