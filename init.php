@@ -12,6 +12,7 @@
  */
 
 use Eventum\Event\SystemEvents;
+use Eventum\Monolog\ErrorHandler;
 use Eventum\ServiceContainer;
 
 require_once __DIR__ . '/autoload.php';
@@ -48,5 +49,7 @@ if (Setup::isMaintenance()) {
 }
 
 Eventum\DebugBarManager::getDebugBarManager();
+ErrorHandler::register();
+
 ServiceContainer::getExtensionManager()->boot();
 ServiceContainer::dispatch(SystemEvents::BOOT);
