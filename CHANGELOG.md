@@ -1,6 +1,6 @@
 # Eventum Issue Tracking System
 
-## [3.10.15]
+## [3.10.15] - 2026-12-26
 
 See [Upgrading] for details on how to upgrade.
 
@@ -10,7 +10,7 @@ See [Upgrading] for details on how to upgrade.
 - Add database indexes for SCM commit tables, #1553
 - Fix: Use MySQL 8.4 compatible create user syntax, #1563
 
-[3.10.15]: https://github.com/eventum/eventum/compare/v3.10.14...master
+[3.10.15]: https://github.com/eventum/eventum/compare/v3.10.14...v3.10.15
 
 ## [3.10.14] - 2024-02-17
 
