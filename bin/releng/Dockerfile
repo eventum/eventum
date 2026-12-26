@@ -98,7 +98,7 @@ RUN \
     --mount=type=bind,source=./composer.json,target=./composer.json \
     --mount=type=bind,source=./composer.lock,target=./composer.lock \
     --mount=type=cache,target=./lib/eventum,ro \
-    composer install --prefer-dist --no-dev --no-suggest --no-scripts --no-autoloader --ansi
+    composer install --prefer-dist --no-dev --no-scripts --no-autoloader --ansi
 
 # Remove packages defined in "extra.replace"
 RUN \
