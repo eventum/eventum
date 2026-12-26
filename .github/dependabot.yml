@@ -1,9 +1,9 @@
 version: 2
 updates:
-- package-ecosystem: composer
-  directory: "/"
-  schedule:
-    interval: weekly
-    timezone: Europe/Tallinn
-  open-pull-requests-limit: 10
-  versioning-strategy: lockfile-only
+  - package-ecosystem: composer
+    directory: "/"
+    schedule:
+      interval: weekly
+      timezone: Europe/Tallinn
+    open-pull-requests-limit: 10
+    versioning-strategy: lockfile-only
