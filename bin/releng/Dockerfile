@@ -4,8 +4,8 @@
 # https://github.com/eventum/eventum
 #
 
-# docker build . -f bin/releng/Dockerfile -t ghcr.io/eventum/eventum:release-image-v3
-ARG BUILD_IMAGE=ghcr.io/eventum/eventum:release-image-v5
+# docker build . -f bin/releng/Dockerfile -t ghcr.io/eventum/eventum:release-image-20261226
+ARG BUILD_IMAGE=ghcr.io/eventum/eventum:release-image-20261226
 
 # Image for building release
 FROM ubuntu:20.04 AS base
