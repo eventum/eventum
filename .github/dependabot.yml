@@ -7,3 +7,9 @@ updates:
       timezone: Europe/Tallinn
     open-pull-requests-limit: 10
     versioning-strategy: lockfile-only
+
+  # Maintain dependencies for GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
