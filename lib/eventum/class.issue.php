@@ -1965,7 +1965,7 @@ class Issue
             Support::associate($usr_id, $issue_id, $items);
         }
         // need to notify any emails being converted into issues ?
-        if (@count($data['notify_senders']) > 0) {
+        if (!empty($data['notify_senders']) && count($data['notify_senders']) > 0) {
             $recipients = Notification::notifyEmailConvertedIntoIssue($prj_id, $issue_id, $data['notify_senders'], @$data['customer']);
         } else {
             $recipients = [];
@@ -1985,7 +1985,7 @@ class Issue
                 $contact->notifyNewIssue($issue_id);
             }
             // now check for additional emails in contact_extra_emails
-            if (@count($data['contact_extra_emails']) > 0) {
+            if (!empty($data['contact_extra_emails']) && count($data['contact_extra_emails']) > 0) {
                 $notification_emails = $data['contact_extra_emails'];
                 foreach ($notification_emails as $notification_email) {
                     if (@!in_array($notification_email, $recipients)) {
