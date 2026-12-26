@@ -6,6 +6,20 @@ die() {
 	exit 1
 }
 
+
+setup_git_submodule() {
+	local dir="$1"
+	test -d "$dir" || return 0
+	git submodule update --init "$dir"
+}
+
+
+increment_version() {
+	local tool_dir=contrib/shell-semver
+	setup_git_submodule "$tool_dir" >&2
+	"$tool_dir/increment_version.sh" "$@"
+}
+
 get_version() {
 	local oldver newver version="${1:-}"
 
@@ -16,7 +30,7 @@ get_version() {
 
 	oldver=$(git describe --tags --abbrev=0 --exclude=snapshot)
 	oldver=${oldver#v}
-	$topdir/contrib/shell-semver/increment_version.sh -p $oldver
+	increment_version -p $oldver
 }
 
 # git doesn't askpass, so warm it up
