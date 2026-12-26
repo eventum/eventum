@@ -8,6 +8,7 @@ See [Upgrading] for details on how to upgrade.
 - Fix display of icons in priority dropdown list, #1535
 - Fix false error when disabling users in filtered list, #1544
 - Add database indexes for SCM commit tables, #1553
+- Fix: Use MySQL 8.4 compatible create user syntax, #1563
 
 [3.10.15]: https://github.com/eventum/eventum/compare/v3.10.14...master
 
