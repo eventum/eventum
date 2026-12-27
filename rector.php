@@ -26,4 +26,7 @@ return RectorConfig::configure()
         \Rector\Php73\Rector\FuncCall\SetCookieRector::class,
         \Rector\Php73\Rector\FuncCall\StringifyStrNeedlesRector::class,
     ])
+    ->withRules([
+        \Eventum\Rector\ReplaceSuppressedCountWithEmptyAndCountRector::class,
+    ])
     ->withPhpSets();
