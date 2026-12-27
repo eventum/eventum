@@ -119,7 +119,7 @@
               title="View other issues from this customer">
               {$list[i].customer_title|default:''|escape:"html"}</a>
             {elseif $field_name == 'support_level'}
-              {$list[i].support_level|escape:"html"|default:''}
+              {$list[i].support_level|default:''|escape:"html"}
             {elseif $field_name == 'sta_rank'}
               {$list[i].sta_title|escape:"html"}
             {elseif $field_name == 'iss_created_date'}

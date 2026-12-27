@@ -4,7 +4,7 @@
 <script type="text/javascript">
   <!--
   var url = '{$core.rel_url}manage/status_action_date.php';
-  var psd_id = {$smarty.get.id|intval|default:''};
+  var psd_id = {$smarty.get.id|default:0|intval};
 
   function retrieveStatuses(f)
   {

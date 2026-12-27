@@ -47,7 +47,7 @@
   <input type="hidden" name="token" value="{$csrf_token}">
   {if $cat == 'edit'}
     <input type="hidden" name="cat" value="update">
-    <input type="hidden" name="id" value="{$smarty.get.id|intval|default:''}">
+    <input type="hidden" name="id" value="{$smarty.get.id|default:0|intval}">
   {else}
     <input type="hidden" name="cat" value="new">
   {/if}
@@ -64,7 +64,7 @@
         <nobr>{t}External ID{/t}</nobr>
       </th>
       <td>
-        {$info.usr_external_id|escape:"html"|default:''}
+        {$info.usr_external_id|default:''|escape:"html"}
       </td>
     </tr>
 
@@ -73,7 +73,7 @@
         {t}Full Name{/t}
       </th>
       <td>
-        <input type="text" name="full_name" size="40" value="{$info.usr_full_name|escape:html|default:''}">
+        <input type="text" name="full_name" size="40" value="{$info.usr_full_name|default:''|escape:html}">
         {include file="error_icon.tpl.html" field="full_name"}
       </td>
     </tr>

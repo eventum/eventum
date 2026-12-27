@@ -43,7 +43,7 @@
       {if $type == "password"}
         <input type="password" name="{$field}" size="{$size}" value="">
       {else}
-        <input type="text" name="{$field}" size="{$size}" value="{$setup.$field|escape:"html"|default:''}">
+        <input type="text" name="{$field}" size="{$size}" value="{$setup.$field|default:''|escape:"html"}">
       {/if}
       {if $help}
         <span>{$help}</span>

@@ -84,7 +84,7 @@ function checkDelete()
       {t}Title{/t}:
     </th>
     <td>
-      <input type="text" name="title" size="40" value="{$info.nws_title|escape:"html"|default:''}">
+      <input type="text" name="title" size="40" value="{$info.nws_title|default:''|escape:"html"}">
       {include file="error_icon.tpl.html" field="title"}
     </td>
   </tr>

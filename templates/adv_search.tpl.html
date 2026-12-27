@@ -49,7 +49,7 @@
         <tr>
           <td nowrap colspan="1">
             <label>{t}Keyword(s){/t}<br />
-            <input type="text" name="keywords" value="{$options.cst_keywords|escape:'html'|default:''}" size="40"></label>
+            <input type="text" name="keywords" value="{$options.cst_keywords|default:''|escape:'html'}" size="40"></label>
           </td>
           <td colspan="3">
             {if $core.has_crm}

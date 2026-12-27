@@ -8,7 +8,7 @@
   <script type="text/javascript">
   <!--
   var url = '{$core.rel_url}manage/reminders.php';
-  var rem_id = {$smarty.get.id|intval|default:''};
+  var rem_id = {$smarty.get.id|default:0|intval};
 
   function populateIssueComboBox()
   {
@@ -162,7 +162,7 @@
       {t}Title{/t}
     </th>
     <td>
-      <input type="text" size="50" name="title" value="{$info.rem_title|escape:"html"|default:''}">
+      <input type="text" size="50" name="title" value="{$info.rem_title|default:''|escape:"html"}">
       {include file="error_icon.tpl.html" field="title"}
     </td>
   </tr>
