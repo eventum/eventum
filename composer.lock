@@ -306,6 +306,7 @@
                     "type": "tidelift"
                 }
             ],
+            "abandoned": true,
             "time": "2022-01-17T14:14:24+00:00"
         },
         {
@@ -2178,6 +2179,7 @@
                     "type": "community_bridge"
                 }
             ],
+            "abandoned": true,
             "time": "2021-10-01T16:07:46+00:00"
         },
         {
@@ -2234,6 +2236,7 @@
                     "type": "community_bridge"
                 }
             ],
+            "abandoned": true,
             "time": "2021-09-02T18:30:53+00:00"
         },
         {
@@ -2314,6 +2317,7 @@
                     "type": "community_bridge"
                 }
             ],
+            "abandoned": "symfony/mailer",
             "time": "2022-02-23T21:08:17+00:00"
         },
         {
@@ -2375,6 +2379,7 @@
                     "type": "community_bridge"
                 }
             ],
+            "abandoned": "symfony/mime",
             "time": "2022-08-30T09:38:41+00:00"
         },
         {
@@ -2675,6 +2680,7 @@
                     "type": "community_bridge"
                 }
             ],
+            "abandoned": true,
             "time": "2021-12-21T14:34:37+00:00"
         },
         {
@@ -3160,6 +3166,7 @@
                 "issues": "https://github.com/Ocramius/LazyProperty/issues",
                 "source": "https://github.com/Ocramius/LazyProperty/tree/master"
             },
+            "abandoned": true,
             "time": "2016-01-21T16:19:39+00:00"
         },
         {
@@ -8640,6 +8647,7 @@
                 "issues": "https://github.com/apereo/phpCAS/issues",
                 "source": "https://github.com/apereo/phpCAS/tree/1.3.9"
             },
+            "abandoned": "apereo/phpcas",
             "time": "2021-01-31T21:13:59+00:00"
         },
         {
