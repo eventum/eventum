@@ -108,7 +108,7 @@ class Filter
                 if (is_array($value)) {
                     $value = implode(',', $value);
                 }
-                $$field_name = $value;
+                ${$field_name} = $value;
             }
         }
 
@@ -144,20 +144,20 @@ class Filter
             $filter_type_var = $field_name . '_filter_type';
             $date_end_var = $field_name . '_end';
             if (@$_POST['filter'][$field_name] == 'yes') {
-                $$date_var = "'" . Misc::escapeString($_POST[$field_name]['Year'] . '-' . $_POST[$field_name]['Month'] . '-' . $_POST[$field_name]['Day']) . "'";
-                $$filter_type_var = "'" . $_POST[$field_name]['filter_type'] . "'";
-                if ($$filter_type_var == "'between'") {
-                    $$date_end_var = "'" . Misc::escapeString($_POST[$date_end_var]['Year'] . '-' . $_POST[$date_end_var]['Month'] . '-' . $_POST[$date_end_var]['Day']) . "'";
-                } elseif (($$filter_type_var == "'null'") || ($$filter_type_var == "'in_past'")) {
-                    $$date_var = null;
-                    $$date_end_var = null;
+                ${$date_var} = "'" . Misc::escapeString($_POST[$field_name]['Year'] . '-' . $_POST[$field_name]['Month'] . '-' . $_POST[$field_name]['Day']) . "'";
+                ${$filter_type_var} = "'" . $_POST[$field_name]['filter_type'] . "'";
+                if (${$filter_type_var} == "'between'") {
+                    ${$date_end_var} = "'" . Misc::escapeString($_POST[$date_end_var]['Year'] . '-' . $_POST[$date_end_var]['Month'] . '-' . $_POST[$date_end_var]['Day']) . "'";
+                } elseif ((${$filter_type_var} == "'null'") || (${$filter_type_var} == "'in_past'")) {
+                    ${$date_var} = null;
+                    ${$date_end_var} = null;
                 } else {
-                    $$date_end_var = null;
+                    ${$date_end_var} = null;
                 }
             } else {
-                $$date_var = null;
-                $$filter_type_var = null;
-                $$date_end_var = null;
+                ${$date_var} = null;
+                ${$filter_type_var} = null;
+                ${$date_end_var} = null;
             }
         }
 
