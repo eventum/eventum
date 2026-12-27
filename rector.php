@@ -14,7 +14,6 @@ return RectorConfig::configure()
         __DIR__ . '/src',
     ])
     ->withSkip([
-        \Rector\Php71\Rector\TryCatch\MultiExceptionCatchRector::class,
         \Rector\Php73\Rector\FuncCall\ArrayKeyFirstLastRector::class,
         \Rector\Php73\Rector\FuncCall\SetCookieRector::class,
         \Rector\Php73\Rector\FuncCall\StringifyStrNeedlesRector::class,
