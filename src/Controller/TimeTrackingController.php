@@ -154,8 +154,8 @@ class TimeTrackingController extends BaseController
 
             $this->tpl->assign([
                 'details' => $this->time_tracking_details,
-                'start_date' => $start_date,
-                'end_date' => $end_date,
+                'start_date' => $start_date->format('Y-m-d H:i:s'),
+                'end_date' => $end_date->format('Y-m-d H:i:s'),
             ]);
         }
     }
