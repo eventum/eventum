@@ -8,7 +8,7 @@
   <script type="text/javascript">
   <!--
   var url = '{$core.rel_url}manage/faq.php';
-  var id = {$smarty.get.id|intval|default:''};
+  var id = {$smarty.get.id|default:0|intval};
 
   function populateComboBox()
   {

@@ -45,7 +45,7 @@ function checkDelete()
 <form id="round_robin_form"  method="post">
 {if $smarty.get.cat|default:'' == 'edit'}
 <input type="hidden" name="cat" value="update">
-<input type="hidden" name="id" value="{$smarty.get.id|intval|default:''}">
+<input type="hidden" name="id" value="{$smarty.get.id|default:0|intval}">
 {else}
 <input type="hidden" name="cat" value="new">
 {/if}

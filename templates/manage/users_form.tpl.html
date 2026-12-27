@@ -47,7 +47,7 @@
   <input type="hidden" name="token" value="{$csrf_token}">
   {if $cat == 'edit'}
     <input type="hidden" name="cat" value="update">
-    <input type="hidden" name="id" value="{$smarty.get.id|intval|default:''}">
+    <input type="hidden" name="id" value="{$smarty.get.id|default:0|intval}">
   {else}
     <input type="hidden" name="cat" value="new">
   {/if}
