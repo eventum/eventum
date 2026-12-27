@@ -44,6 +44,15 @@
     "doctrine/dbal": {
         "version": "2.12.1"
     },
+    "doctrine/deprecations": {
+        "version": "1.1",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "1.0",
+            "ref": "fdd756167454623e21f1d769c5b814b243782a67"
+        }
+    },
     "doctrine/doctrine-bundle": {
         "version": "2.0",
         "recipe": {
@@ -91,9 +100,6 @@
     },
     "ezyang/htmlpurifier": {
         "version": "v4.13.0"
-    },
-    "liberationfonts/liberation-fonts": {
-        "version": "2.00.3"
     },
     "giberti/commonmark-emoji-extension": {
         "version": "0.2"
@@ -151,6 +157,9 @@
     },
     "league/mime-type-detection": {
         "version": "1.4.0"
+    },
+    "liberationfonts/liberation-fonts": {
+        "version": "2.00.3"
     },
     "maximebf/debugbar": {
         "version": "v1.16.3"
