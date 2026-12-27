@@ -3736,16 +3736,16 @@
         },
         {
             "name": "portphp/steps",
-            "version": "1.6.0",
+            "version": "1.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/portphp/steps.git",
-                "reference": "642c6e0d0c0ef0c0d32e7331479112867ad13956"
+                "reference": "7801b0deedaac9e2e8e7b5eda84099dbf49f739a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/portphp/steps/zipball/642c6e0d0c0ef0c0d32e7331479112867ad13956",
-                "reference": "642c6e0d0c0ef0c0d32e7331479112867ad13956",
+                "url": "https://api.github.com/repos/portphp/steps/zipball/7801b0deedaac9e2e8e7b5eda84099dbf49f739a",
+                "reference": "7801b0deedaac9e2e8e7b5eda84099dbf49f739a",
                 "shasum": ""
             },
             "require": {
@@ -3753,8 +3753,8 @@
                 "portphp/portphp": "^1.0.0",
                 "psr/log": "^1.0 || ^2.0 || ^3.0",
                 "seld/signal-handler": "^1.0 || ^2.0",
-                "symfony/property-access": "^2.3 || ^3.0 || ^4.0 || ^5.0 || ^6.0 || ^7.0",
-                "symfony/validator": "^2.5 || ^3.0 || ^4.0 || ^5.0 || ^6.0 || ^7.0"
+                "symfony/property-access": "^2.3 || ^3.0 || ^4.0 || ^5.0 || ^6.0 || ^7.0 || ^8.0",
+                "symfony/validator": "^2.5 || ^3.0 || ^4.0 || ^5.0 || ^6.0 || ^7.0 || ^8.0"
             },
             "conflict": {
                 "symfony/validator": "<2.5"
@@ -3803,7 +3803,7 @@
                 "issues": "https://github.com/portphp/portphp/issues",
                 "source": "https://github.com/portphp/boilerplate"
             },
-            "time": "2024-08-23T09:09:23+00:00"
+            "time": "2026-07-14T12:33:06+00:00"
         },
         {
             "name": "psr/cache",
