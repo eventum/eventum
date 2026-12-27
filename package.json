@@ -9,8 +9,8 @@
     "watch": "yarn run assets:development --watch",
     "watch-poll": "yarn run assets:watch --watch-poll",
     "webpack-dev-server:development": "cross-env NODE_ENV=development webpack-dev-server --config=node_modules/laravel-mix/setup/webpack.config.js",
-    "webpack:development": "cross-env NODE_ENV=development webpack --config=node_modules/laravel-mix/setup/webpack.config.js",
-    "webpack:production": "cross-env NODE_ENV=production webpack --config=node_modules/laravel-mix/setup/webpack.config.js"
+    "webpack:development": "cross-env NODE_ENV=development NODE_OPTIONS=--openssl-legacy-provider webpack --config=node_modules/laravel-mix/setup/webpack.config.js",
+    "webpack:production": "cross-env NODE_ENV=production NODE_OPTIONS=--openssl-legacy-provider webpack --config=node_modules/laravel-mix/setup/webpack.config.js"
   },
   "engines": {
     "node": "^22"
