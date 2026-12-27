@@ -14,7 +14,6 @@ return RectorConfig::configure()
         __DIR__ . '/src',
     ])
     ->withSkip([
-        \Rector\Php55\Rector\Class_\ClassConstantToSelfClassRector::class,
         \Rector\Php70\Rector\If_\IfToSpaceshipRector::class,
         \Rector\Php70\Rector\StmtsAwareInterface\IfIssetToCoalescingRector::class,
         \Rector\Php70\Rector\Ternary\TernaryToSpaceshipRector::class,
