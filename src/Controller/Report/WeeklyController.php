@@ -96,11 +96,7 @@ class WeeklyController extends ReportBaseController
         // order issues by time spent on them
         if ($request->get('show_per_issue')) {
             $sort_function = function ($a, $b) {
-                if ($a['it_spent'] == $b['it_spent']) {
-                    return 0;
-                }
-
-                return ($a['it_spent'] < $b['it_spent']) ? 1 : -1;
+                return $b['it_spent'] <=> $a['it_spent'];
             };
             usort($data['issues']['closed'], $sort_function);
             usort($data['issues']['other'], $sort_function);
