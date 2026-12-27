@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "19423c24454f179d2f2bffde4a382db0",
+    "content-hash": "273d4331ef894a8b492b21fcd4a86620",
     "packages": [
         {
             "name": "cakephp/core",
@@ -9610,12 +9610,12 @@
             "alias_normalized": "2.5.8.0"
         }
     ],
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "stability-flags": {
         "horde/text-flowed": 20,
         "horde/util": 20
     },
-    "prefer-stable": true,
+    "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
         "php": "^7.3.0 || ~8.0 || ~8.1 || ~8.2",
