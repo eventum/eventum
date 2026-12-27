@@ -18,7 +18,7 @@ require_once __DIR__ . '/../../autoload.php';
 header('Content-Type: text/html; charset=UTF-8');
 
 ini_set('memory_limit', '64M');
-error_reporting(E_ALL & ~E_STRICT);
+error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED & (PHP_VERSION_ID < 80400 ? ~E_STRICT : ~0));
 set_time_limit(0);
 
 Kernel::handleRequest();
