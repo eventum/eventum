@@ -147,6 +147,9 @@
     },
     "autoload-dev": {
         "psr-4": {
+            "Eventum\\Rector\\": [
+                "contrib/Rector/"
+            ],
             "Eventum\\Test\\": [
                 "tests/"
             ]
