@@ -455,9 +455,9 @@ class Auth
         $cookiePath = $config['cookie_path'];
         $cookieSecure = $config['cookie_secure'];
         if ($cookieDomain) {
-            setcookie($name, $value, $expiration, $cookiePath, $cookieDomain, $cookieSecure);
+            setcookie($name, $value, ['expires' => $expiration, 'path' => $cookiePath, 'domain' => $cookieDomain, 'secure' => $cookieSecure]);
         } else {
-            setcookie($name, $value, $expiration, $cookiePath, '', $cookieSecure);
+            setcookie($name, $value, ['expires' => $expiration, 'path' => $cookiePath, 'domain' => '', 'secure' => $cookieSecure]);
         }
     }
 
