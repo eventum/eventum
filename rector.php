@@ -14,7 +14,6 @@ return RectorConfig::configure()
         __DIR__ . '/src',
     ])
     ->withSkip([
-        \Rector\Php73\Rector\FuncCall\StringifyStrNeedlesRector::class,
     ])
     ->withRules([
         \Eventum\Rector\ReplaceSuppressedCountWithEmptyAndCountRector::class,
