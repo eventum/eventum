@@ -202,7 +202,7 @@ class User implements UserInterface
         return $this->fullName;
     }
 
-    public function setEmail(string $email): string
+    public function setEmail(string $email): self
     {
         $this->email = $email;
 
