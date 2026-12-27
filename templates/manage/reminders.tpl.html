@@ -162,7 +162,7 @@
       {t}Title{/t}
     </th>
     <td>
-      <input type="text" size="50" name="title" value="{$info.rem_title|escape:"html"|default:''}">
+      <input type="text" size="50" name="title" value="{$info.rem_title|default:''|escape:"html"}">
       {include file="error_icon.tpl.html" field="title"}
     </td>
   </tr>

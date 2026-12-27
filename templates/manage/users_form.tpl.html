@@ -64,7 +64,7 @@
         <nobr>{t}External ID{/t}</nobr>
       </th>
       <td>
-        {$info.usr_external_id|escape:"html"|default:''}
+        {$info.usr_external_id|default:''|escape:"html"}
       </td>
     </tr>
 
@@ -73,7 +73,7 @@
         {t}Full Name{/t}
       </th>
       <td>
-        <input type="text" name="full_name" size="40" value="{$info.usr_full_name|escape:html|default:''}">
+        <input type="text" name="full_name" size="40" value="{$info.usr_full_name|default:''|escape:html}">
         {include file="error_icon.tpl.html" field="full_name"}
       </td>
     </tr>
