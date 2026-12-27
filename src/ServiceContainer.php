@@ -50,7 +50,7 @@ class ServiceContainer
      */
     public static function getContainer(): ContainerInterface
     {
-        trigger_deprecation('eventum/eventum', '3.10.3', 'Method "%s::%s" is deprecated', __CLASS__, __METHOD__);
+        trigger_deprecation('eventum/eventum', '3.10.3', 'Method "%s::%s" is deprecated', self::class, __METHOD__);
 
         static $container;
 

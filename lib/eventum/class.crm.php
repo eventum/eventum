@@ -749,6 +749,6 @@ abstract class CRM
             $localPath . '/crm',
         ];
 
-        return new ExtensionLoader($dirs, '%s', __CLASS__);
+        return new ExtensionLoader($dirs, '%s', self::class);
     }
 }

@@ -189,6 +189,6 @@ class UserEntry
 
     public function __toString()
     {
-        return sprintf('%s(%s)', __CLASS__, $this->getDn());
+        return sprintf('%s(%s)', self::class, $this->getDn());
     }
 }
