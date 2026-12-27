@@ -148,12 +148,14 @@ class TimeTrackingController extends BaseController
         );
 
         if ($this->time_tracking_details) {
+            $start_date = Date_Helper::getDateTime($this->time_tracking_details['ttr_created_date']);
+            $end_date = clone $start_date;
+            $end_date->sub(new DateInterval('PT' . $this->time_tracking_details['ttr_time_spent'] . 'M'));
+
             $this->tpl->assign([
                 'details' => $this->time_tracking_details,
-                'start_date' => Date_Helper::getDateTime($this->time_tracking_details['ttr_created_date']),
-                'end_date' => Date_Helper::getDateTime($this->time_tracking_details['ttr_created_date'])->sub(
-                    new DateInterval('PT' . $this->time_tracking_details['ttr_time_spent'] . 'M')
-                ),
+                'start_date' => $start_date,
+                'end_date' => $end_date,
             ]);
         }
     }
