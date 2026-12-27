@@ -110,12 +110,12 @@ class Search
             $custom_field = json_decode(urldecode($custom_field), true);
         }
         $cookie = [
-            'rows' => Misc::escapeString($rows ? $rows : ServiceContainer::getConfig()['default_pager_size']),
+            'rows' => Misc::escapeString($rows ?: ServiceContainer::getConfig()['default_pager_size']),
             'pagerRow' => Misc::escapeInteger(self::getParam('pagerRow', $request_only)),
             'hide_closed' => $hide_closed,
             'show_all_projects' => $show_all_projects,
-            'sort_by' => Misc::stripHTML($sort_by ? $sort_by : 'pri_rank'),
-            'sort_order' => Misc::stripHTML($sort_order ? $sort_order : 'ASC'),
+            'sort_by' => Misc::stripHTML($sort_by ?: 'pri_rank'),
+            'sort_order' => Misc::stripHTML($sort_order ?: 'ASC'),
             'customer_id' => Misc::escapeString(self::getParam('customer_id')),
             'nosave' => self::getParam('nosave', $request_only),
             // quick filter form
