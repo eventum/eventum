@@ -14,7 +14,6 @@ return RectorConfig::configure()
         __DIR__ . '/src',
     ])
     ->withSkip([
-        \Rector\Php70\Rector\Ternary\TernaryToSpaceshipRector::class,
         \Rector\Php70\Rector\Variable\WrapVariableVariableNameInCurlyBracesRector::class,
         \Rector\Php71\Rector\FuncCall\RemoveExtraParametersRector::class,
         \Rector\Php71\Rector\TryCatch\MultiExceptionCatchRector::class,
