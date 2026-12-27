@@ -54,7 +54,9 @@ class TimeTrackingController extends BaseController
 
         if ($this->ttr_id) {
             $this->time_tracking_details = Time_Tracking::getTimeEntryDetails($this->ttr_id);
-            $this->issue_id = $this->time_tracking_details['ttr_iss_id'];
+            if ($this->time_tracking_details) {
+                $this->issue_id = $this->time_tracking_details['ttr_iss_id'];
+            }
         }
     }
 
@@ -68,6 +70,9 @@ class TimeTrackingController extends BaseController
         $this->usr_id = Auth::getUserID();
 
         if ($this->ttr_id) {
+            if (!$this->time_tracking_details) {
+                return false;
+            }
             if (!($this->time_tracking_details['ttr_usr_id'] == $this->usr_id or Auth::getCurrentRole() >= User::ROLE_MANAGER)) {
                 return false;
             }
@@ -143,12 +148,14 @@ class TimeTrackingController extends BaseController
         );
 
         if ($this->time_tracking_details) {
+            $start_date = Date_Helper::getDateTime($this->time_tracking_details['ttr_created_date']);
+            $end_date = clone $start_date;
+            $end_date->add(new DateInterval('PT' . $this->time_tracking_details['ttr_time_spent'] . 'M'));
+
             $this->tpl->assign([
                 'details' => $this->time_tracking_details,
-                'start_date' => Date_Helper::getDateTime($this->time_tracking_details['ttr_created_date']),
-                'end_date' => Date_Helper::getDateTime($this->time_tracking_details['ttr_created_date'])->sub(
-                    new DateInterval('PT' . $this->time_tracking_details['ttr_time_spent'] . 'M')
-                ),
+                'start_date' => $start_date->format('Y-m-d H:i:s'),
+                'end_date' => $end_date->format('Y-m-d H:i:s'),
             ]);
         }
     }
