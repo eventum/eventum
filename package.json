@@ -30,7 +30,7 @@
     "jquery": "1.9.x",
     "jquery-form": "^4.3.0",
     "jquery-ui": "^1.13.2",
-    "js-cookie": "^2.2.1",
+    "js-cookie": "^3.0.7",
     "laravel-mix": "^5.0.9",
     "mermaid": "^10.9.8",
     "prosemirror-example-setup": "^1.1.2",
