@@ -113,9 +113,6 @@ phpcompatinfo: phpcompatinfo.phar
 changelog:
 	$(gush) branch:changelog
 
-composer.lock:
-	composer install
-
 # install eventum core
 install-eventum:
 	install -d $(DESTDIR)$(sysconfdir)
