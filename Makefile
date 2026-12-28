@@ -44,7 +44,7 @@ dist:
 	docker build -f bin/releng/Dockerfile --target=out . -o releases --build-arg=APP_VERSION=$${APP_VERSION#v} --progress=$(docker_progress)
 
 test:
-	phpunit
+	composer test
 
 php-cs-fixer.phar:
 	$(call fetch_tool,https://github.com/FriendsOfPHP/PHP-CS-Fixer/releases/download/v$(PHPCS_FIXER_VERSION)/php-cs-fixer.phar)
