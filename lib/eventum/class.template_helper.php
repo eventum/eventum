@@ -58,6 +58,8 @@ class Template_Helper
         $smarty->registerPlugin('modifier', 'timeago', [Date_Helper::class, 'formatTimeAgo']);
         $smarty->registerPlugin('modifier', 'format_email', [Eventum\EmailHelper::class, 'formatEmail']);
         $smarty->registerPlugin('modifier', 'textFormat', [Link_Filter::class, 'textFormat']);
+        $smarty->registerPlugin('modifier', 'serialize', 'serialize');
+        $smarty->registerPlugin('modifier', 'urlencode', 'urlencode');
         $asset = Templating\Asset::create();
         $smarty->registerPlugin('function', 'asset', static function (array $args) use ($asset) {
             $path = $args['path'] ?? null;
