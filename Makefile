@@ -17,7 +17,6 @@ docker_progress := auto
 PHPCOMPATINFO_VERSION := 5.0.1
 PHING_VERSION := 2.16.4
 PHPCS_FIXER_VERSION := 2.14.1
-CODECEPT_VERSION := 2.3.6
 PSALM_VERSION := 3.1.1
 
 define find_tool
@@ -65,9 +64,6 @@ phpcompatinfo.phar:
 
 phing.phar:
 	$(call fetch_tool,https://www.phing.info/get/phing-$(PHING_VERSION).phar)
-
-codecept.phar:
-	$(call fetch_tool,http://codeception.com/releases/$(CODECEPT_VERSION)/php54/codecept.phar)
 
 psalm.phar:
 	$(call fetch_tool,https://github.com/vimeo/psalm/releases/download/$(PSALM_VERSION)/psalm.phar)
