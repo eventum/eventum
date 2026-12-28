@@ -17,7 +17,6 @@ docker_progress := auto
 PHPCOMPATINFO_VERSION := 5.0.1
 PHING_VERSION := 2.16.4
 PHPCS_FIXER_VERSION := 2.14.1
-PHPMD_VERSION := 2.6.0
 CODECEPT_VERSION := 2.3.6
 PSALM_VERSION := 3.1.1
 
@@ -63,9 +62,6 @@ php-cs-fixer.phar:
 
 phpcompatinfo.phar:
 	$(call fetch_tool,http://bartlett.laurent-laville.org/get/phpcompatinfo-$(PHPCOMPATINFO_VERSION).phar)
-
-phpmd.phar:
-	$(call fetch_tool,https://static.phpmd.org/php/$(PHPMD_VERSION)/phpmd.phar)
 
 phing.phar:
 	$(call fetch_tool,https://www.phing.info/get/phing-$(PHING_VERSION).phar)
