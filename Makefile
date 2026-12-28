@@ -8,10 +8,7 @@
 name            := eventum
 datadir         := /usr/share/$(name)
 sysconfdir      := $(datadir)/config
-sbindir         := /usr/sbin
-bindir          := /usr/bin
 logdir          := /var/log/$(name)
-smartyplugindir := $(datadir)/lib/Smarty/plugins
 docker_progress := auto
 
 PHPCOMPATINFO_VERSION := 5.0.1
