@@ -15,6 +15,8 @@ PHPCOMPATINFO_VERSION := 5.0.1
 PHING_VERSION := 2.16.4
 PHPCS_FIXER_VERSION := 2.14.1
 
+.PHONY: all pot install snapshot dist test phpcompatinfo install-eventum install-localization phpcs-fix
+
 define find_tool
 $(shell PATH=$$PATH:. which $1.phar 2>/dev/null || which $1 2>/dev/null || echo false)
 endef
