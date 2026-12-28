@@ -15,7 +15,6 @@ smartyplugindir := $(datadir)/lib/Smarty/plugins
 docker_progress := auto
 
 PHPCOMPATINFO_VERSION := 5.0.1
-PHPUNIT_VERSION := 4.8.11
 PHPAB_VERSION := 1.20.3
 PHING_VERSION := 2.16.4
 PHPCB_VERSION := 1.1.1
@@ -66,9 +65,6 @@ php-cs-fixer.phar:
 
 phpcompatinfo.phar:
 	$(call fetch_tool,http://bartlett.laurent-laville.org/get/phpcompatinfo-$(PHPCOMPATINFO_VERSION).phar)
-
-phpunit.phar:
-	$(call fetch_tool,https://phar.phpunit.de/phpunit-$(PHPUNIT_VERSION).phar)
 
 phpab.phar:
 	$(call fetch_tool,http://phpab.net/phpab-$(PHPAB_VERSION).phar)
