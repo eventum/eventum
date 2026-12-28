@@ -66,9 +66,6 @@ phpcompatinfo.phar:
 phing.phar:
 	$(call fetch_tool,https://www.phing.info/get/phing-$(PHING_VERSION).phar)
 
-gush.phar:
-	$(call fetch_tool,http://gushphp.org/gush.phar)
-
 codecept.phar:
 	$(call fetch_tool,http://codeception.com/releases/$(CODECEPT_VERSION)/php54/codecept.phar)
 
