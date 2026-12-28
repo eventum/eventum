@@ -17,7 +17,6 @@ docker_progress := auto
 PHPCOMPATINFO_VERSION := 5.0.1
 PHING_VERSION := 2.16.4
 PHPCS_FIXER_VERSION := 2.14.1
-PSALM_VERSION := 3.1.1
 
 define find_tool
 $(shell PATH=$$PATH:. which $1.phar 2>/dev/null || which $1 2>/dev/null || echo false)
@@ -64,9 +63,6 @@ phpcompatinfo.phar:
 
 phing.phar:
 	$(call fetch_tool,https://www.phing.info/get/phing-$(PHING_VERSION).phar)
-
-psalm.phar:
-	$(call fetch_tool,https://github.com/vimeo/psalm/releases/download/$(PSALM_VERSION)/psalm.phar)
 
 phpcs-fix: php-cs-fixer.phar
 	$(php-cs-fixer) fix --verbose
