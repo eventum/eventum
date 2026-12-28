@@ -23,7 +23,6 @@ PHPCS_FIXER_VERSION := 2.14.1
 PHPMD_VERSION := 2.6.0
 CODECEPT_VERSION := 2.3.6
 PSALM_VERSION := 3.1.1
-COMPOSER_VERSION:= ^1.10
 
 define find_tool
 $(shell PATH=$$PATH:. which $1.phar 2>/dev/null || which $1 2>/dev/null || echo false)
@@ -31,11 +30,6 @@ endef
 
 define fetch_tool
 curl -sSLf $1 -o $@.tmp && chmod +x $@.tmp && mv $@.tmp $@
-endef
-
-define phive
-phive install --target bin/tools $1@$2 $3
-ln -snf bin/tools/$1 $1.phar
 endef
 
 php-cs-fixer := $(call find_tool, php-cs-fixer)
@@ -66,9 +60,6 @@ dist:
 
 test:
 	phpunit
-
-composer.phar:
-	$(call phive,composer,$(COMPOSER_VERSION),--force-accept-unsigned)
 
 php-cs-fixer.phar:
 	$(call fetch_tool,https://github.com/FriendsOfPHP/PHP-CS-Fixer/releases/download/v$(PHPCS_FIXER_VERSION)/php-cs-fixer.phar)
