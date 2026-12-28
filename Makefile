@@ -67,9 +67,6 @@ dist:
 test:
 	phpunit
 
-box.phar:
-	curl -LSs https://box-project.github.io/box2/installer.php | php
-
 composer.phar:
 	$(call phive,composer,$(COMPOSER_VERSION),--force-accept-unsigned)
 
