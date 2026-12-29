@@ -31,7 +31,7 @@ class MailHelperTest extends TestCase
         $body = 'body';
         $msgid = MailMessage::createFromHeaderBody($headers, $body)->messageId;
         $exp = '<eventum\.[0-9a-z]+\.[0-9a-z]+@' . Setup::getHostname() . '>';
-        $this->assertRegExp($exp, $msgid, 'Missing msg-id header');
+        $this->assertMatchesRegularExpression($exp, $msgid, 'Missing msg-id header');
 
         $exp = '<msgid>';
         $headers = 'Message-ID: <msgid>';
@@ -69,7 +69,7 @@ class MailHelperTest extends TestCase
         // <eventum.md5.741zcol.2ib1drbh4bqcc@eventum.example.org>
         // 741zcol = 1548267006.9 = Wed Jan 23 20:10:06 2019 +0200
         $exp = '<eventum\.[0-9a-z]{7,64}\.[0-9a-z]{6,64}@' . Setup::getHostname() . '>';
-        $this->assertRegExp($exp, $msgid, 'Missing msg-id header');
+        $this->assertMatchesRegularExpression($exp, $msgid, 'Missing msg-id header');
     }
 
     /**

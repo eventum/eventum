@@ -80,9 +80,9 @@ class MailTransportTest extends TestCase
 
         // DATA
         // result looks like email
-        $this->assertContains('Subject: lol', $res->data);
+        $this->assertStringContainsString('Subject: lol', $res->data);
         // $recipient is not added to headers
-        $this->assertNotContains($recipient, $res->data);
+        $this->assertStringNotContainsString($recipient, $res->data);
     }
 
     /**

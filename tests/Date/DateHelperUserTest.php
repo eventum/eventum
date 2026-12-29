@@ -64,7 +64,7 @@ class DateHelperUserTest extends TestCase
         $this->assertEquals('UTC', $res);
 
         $res = Date_Helper::getTimezoneShortNameByUser($this->admin_user_id);
-        $this->assertRegExp('/EET|EEST/', $res);
+        $this->assertMatchesRegularExpression('/EET|EEST/', $res);
     }
 
     /**

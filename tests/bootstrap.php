@@ -35,5 +35,6 @@ if (!getenv('TRAVIS')) {
 
 // this setups ev_gettext wrappers
 Language::setup();
-ServiceContainer::getKernel()->boot();
+// Register extension autoloaders before Symfony discovers their services.
 ServiceContainer::getExtensionManager()->boot();
+ServiceContainer::getKernel()->boot();

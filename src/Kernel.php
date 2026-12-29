@@ -21,6 +21,7 @@ use Psr\Log\LoggerInterface;
 use Setup;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Component\Config\Loader\LoaderInterface;
+use Symfony\Component\Config\Resource\FileExistenceResource;
 use Symfony\Component\Config\Resource\FileResource;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -146,6 +147,12 @@ class Kernel extends BaseKernel implements CompilerPassInterface
         $container->addResource(new FileResource(Setup::getPrivateKeyPath()));
         if (file_exists(Setup::getSetupFile())) {
             $container->addResource(new FileResource(Setup::getSetupFile()));
+        }
+        if ($this->environment === 'test') {
+            $testSetup = $this->getProjectDir() . '/tests/_setup.php';
+            $container->addResource(file_exists($testSetup)
+                ? new FileResource($testSetup)
+                : new FileExistenceResource($testSetup));
         }
         $container->addResource(new FileResource("{$resourceDir}/bundles.php"));
 

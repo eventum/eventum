@@ -47,6 +47,18 @@ class Doctrine
             return null;
         }
 
+        $socket = $config['socket'] ?? null;
+        if ($socket) {
+            // socket-based connection (MariaDB may be socket-only)
+            return sprintf(
+                'mysql://%s:%s@localhost/%s?unix_socket=%s',
+                $config['username'],
+                $config['password'],
+                $config['database'],
+                $socket
+            );
+        }
+
         return sprintf(
             'mysql://%s:%s@%s:%d/%s',
             $config['username'],
