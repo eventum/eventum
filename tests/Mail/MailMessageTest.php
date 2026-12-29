@@ -454,7 +454,7 @@ class MailMessageTest extends TestCase
         $mail->addHeaders($add_headers);
         $raw = $mail->getRawContent();
         $folding = Headers::FOLDING;
-        $this->assertContains("<dede>{$folding}<dede>", $raw, 'value has been wrapped');
+        $this->assertStringContainsString("<dede>{$folding}<dede>", $raw, 'value has been wrapped');
     }
 
     /**

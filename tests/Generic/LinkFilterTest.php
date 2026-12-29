@@ -37,7 +37,7 @@ class LinkFilterTest extends TestCase
     public function testIssueLinking(string $text, string $exp): void
     {
         $text = self::$linkFilter->replace($text);
-        $this->assertRegExp($exp, $text);
+        $this->assertMatchesRegularExpression($exp, $text);
     }
 
     public function dataTestIssueLinking(): array

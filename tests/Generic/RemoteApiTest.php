@@ -190,7 +190,7 @@ class RemoteApiTest extends TestCase
             $this->assertEquals('OK', $res);
         } catch (Exception $e) {
             // already assigned
-            $this->assertRegExp('/Issue is currently assigned to/', $e->getMessage());
+            $this->assertMatchesRegularExpression('/Issue is currently assigned to/', $e->getMessage());
         }
     }
 
@@ -407,7 +407,7 @@ class RemoteApiTest extends TestCase
         $end = '';
         $separate_closed = false;
         $res = self::$client->getWeeklyReport($week, $start, $end, $separate_closed);
-        $this->assertRegExp('/Admin User.*Weekly Report/', $res);
+        $this->assertMatchesRegularExpression('/Admin User.*Weekly Report/', $res);
     }
 
     /**

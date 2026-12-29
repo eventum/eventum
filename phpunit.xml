@@ -4,6 +4,7 @@
 <phpunit
 	backupGlobals="false"
 	backupStaticAttributes="false"
+	cacheResultFile="var/cache/.phpunit.result.cache"
 	colors="true"
 	convertErrorsToExceptions="true"
 	convertNoticesToExceptions="true"
@@ -22,7 +23,7 @@
 	<php>
 		<const name="PHPUNIT_EVENTUM_TESTSUITE" value="true"/>
 		<env name="KERNEL_CLASS" value="Eventum\Kernel"/>
-		<server name="SYMFONY_PHPUNIT_VERSION" value="7.5" />
+		<server name="SYMFONY_PHPUNIT_VERSION" value="9.5" />
 		<!-- https://symfony.com/doc/4.4/components/phpunit_bridge.html#configuration -->
 		<server name="SYMFONY_DEPRECATIONS_HELPER" value="max[total]=34&amp;max[self]=2&amp;max[direct]=27&amp;max[indirect]=2&amp;verbose=1" />
 	<!--
@@ -32,15 +33,15 @@
 	</php>
 
 	<!-- for code coverage -->
-	<filter>
-		<whitelist>
+	<coverage>
+		<include>
 			<directory>.</directory>
-			<exclude>
-				<directory>tests</directory>
-				<directory>vendor</directory>
-			</exclude>
-		</whitelist>
-	</filter>
+		</include>
+		<exclude>
+			<directory>tests</directory>
+			<directory>vendor</directory>
+		</exclude>
+	</coverage>
 
 	<listeners>
 		<listener class="Symfony\Bridge\PhpUnit\SymfonyTestsListener" />

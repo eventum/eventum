@@ -13,7 +13,7 @@
 
 namespace Eventum\Test\Crypto;
 
-use Eventum;
+use Eventum\Crypto\CryptoException;
 use Eventum\Crypto\CryptoManager;
 use Eventum\Crypto\EncryptedValue;
 use Eventum\Test\TestCase;
@@ -57,9 +57,6 @@ class CryptoTest extends TestCase
         $this->assertEquals($encrypted, $value->getEncrypted());
     }
 
-    /**
-     * @expectedException Eventum\Crypto\CryptoException
-     */
     public function testCorruptedData(): void
     {
         $plaintext = 'tore';
@@ -68,6 +65,7 @@ class CryptoTest extends TestCase
         // corrupt it
         $encrypted = substr($encrypted, 1);
 
+        $this->expectException(CryptoException::class);
         $value = new EncryptedValue($encrypted);
         $value->getValue();
     }
@@ -140,6 +138,6 @@ class CryptoTest extends TestCase
         };
 
         $trace = $f($value);
-        $this->assertNotContains($plaintext, $trace);
+        $this->assertStringNotContainsString($plaintext, $trace);
     }
 }
