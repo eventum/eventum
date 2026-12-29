@@ -60,6 +60,7 @@ class Template_Helper
         $smarty->registerPlugin('modifier', 'textFormat', [Link_Filter::class, 'textFormat']);
         $smarty->registerPlugin('modifier', 'serialize', 'serialize');
         $smarty->registerPlugin('modifier', 'urlencode', 'urlencode');
+        $smarty->registerPlugin('modifier', 'intval', 'intval');
         $asset = Templating\Asset::create();
         $smarty->registerPlugin('function', 'asset', static function (array $args) use ($asset) {
             $path = $args['path'] ?? null;
