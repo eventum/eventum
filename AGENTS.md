@@ -38,4 +38,5 @@
 
 ## Formatting
 
+- Declare parameter and return types on new PHP methods using PHP 7.3-compatible syntax. Use PHPDoc for details the signature cannot express, such as array shapes, and omit redundant `@param` and `@return` types.
 - Follow `.editorconfig`: four spaces by default, two spaces for `*.tpl.html` and YAML, tabs for Makefiles and shell/XML/JSON, and a 120-column limit for PHP.
