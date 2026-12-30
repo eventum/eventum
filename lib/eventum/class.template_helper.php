@@ -61,6 +61,11 @@ class Template_Helper
         $smarty->registerPlugin('modifier', 'serialize', 'serialize');
         $smarty->registerPlugin('modifier', 'urlencode', 'urlencode');
         $smarty->registerPlugin('modifier', 'intval', 'intval');
+        $smarty->registerPlugin('modifier', 'htmlspecialchars', 'htmlspecialchars');
+        $smarty->registerPlugin('modifier', 'str_pad', 'str_pad');
+        $smarty->registerPlugin('modifier', 'rawurlencode', 'rawurlencode');
+        $smarty->registerPlugin('modifier', 'array_keys', 'array_keys');
+        $smarty->registerPlugin('modifier', 'array_key_exists', 'array_key_exists');
         $asset = Templating\Asset::create();
         $smarty->registerPlugin('function', 'asset', static function (array $args) use ($asset) {
             $path = $args['path'] ?? null;
