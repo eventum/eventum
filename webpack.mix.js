@@ -113,8 +113,9 @@ mix.scripts([
     'node_modules/file-reader-wrapper/filereader.js',
     'node_modules/drmonty-garlicjs/js/garlic.min.js',
     'node_modules/cmd-ctrl-enter/src/cmd-ctrl-enter.js',
-    'node_modules/mermaid/dist/mermaid.js',
 ], 'htdocs/js/components.js');
+
+mix.copy('node_modules/mermaid/dist/mermaid.min.js', 'htdocs/js/mermaid.min.js');
 
 mix.scripts([
     'node_modules/raven-js/dist/raven.min.js',
