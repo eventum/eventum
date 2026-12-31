@@ -51,16 +51,27 @@ class PdoAdapter implements AdapterInterface
 
     public function fetchAssoc($query, $params = [], $fetchMode = AdapterInterface::DB_FETCHMODE_DEFAULT)
     {
-        $flags = PDO::FETCH_GROUP | PDO::FETCH_UNIQUE;
-        if ($fetchMode === AdapterInterface::DB_FETCHMODE_ASSOC) {
-            $flags |= PDO::FETCH_ASSOC;
-        } elseif ($fetchMode === AdapterInterface::DB_FETCHMODE_DEFAULT) {
-            $flags |= PDO::FETCH_NUM;
-        } else {
+        $assoc = $fetchMode === AdapterInterface::DB_FETCHMODE_ASSOC;
+        if (!$assoc && $fetchMode !== AdapterInterface::DB_FETCHMODE_DEFAULT) {
             throw new UnexpectedValueException(__FUNCTION__ . ' unsupported fetchmode: ' . $fetchMode);
         }
 
-        return $this->fetchAll($query, $params, $flags);
+        $stmt = $this->executeStatement($query, $params);
+        $columns = [];
+        if ($assoc) {
+            // FETCH_ASSOC would overwrite the key if a later column has the same name.
+            for ($i = 1, $count = $stmt->columnCount(); $i < $count; ++$i) {
+                $columns[] = $stmt->getColumnMeta($i)['name'];
+            }
+        }
+
+        $rows = [];
+        while (($row = $stmt->fetch(PDO::FETCH_NUM)) !== false) {
+            $key = array_shift($row);
+            $rows[$key] = $columns ? array_combine($columns, $row) : $row;
+        }
+
+        return $rows;
     }
 
     public function getPair($query, $params = [])
