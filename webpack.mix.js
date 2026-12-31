@@ -173,3 +173,23 @@ mix.extend('updateManifestPathsRelative', (config) => {
 });
 
 mix.updateManifestPathsRelative();
+
+/**
+ * Fail the build when a generated asset is empty or only the literal "undefined".
+ */
+mix.then(() => {
+    const fs = require('fs');
+    const path = require('path');
+
+    ['htdocs/js', 'htdocs/css'].forEach((dir) => {
+        fs.readdirSync(dir)
+            .filter((name) => /\.(js|css)$/.test(name))
+            .forEach((name) => {
+                const file = path.join(dir, name);
+                const content = fs.readFileSync(file, 'utf8').trim();
+                if (content === '' || content === 'undefined') {
+                    throw new Error(`${file} is empty or contains only "undefined"`);
+                }
+            });
+    });
+});
