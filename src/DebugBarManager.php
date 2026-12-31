@@ -19,6 +19,7 @@ use DebugBar\DataCollector\AggregatedCollector;
 use DebugBar\DataCollector\ConfigCollector;
 use DebugBar\DataCollector\PDO\PDOCollector;
 use DebugBar\DataCollector\PDO\TraceablePDO;
+use DebugBar\DataCollector\PDO\TraceablePDOStatement;
 use DebugBar\DebugBar;
 use DebugBar\DebugBarException;
 use DebugBar\JavascriptRenderer;
@@ -29,6 +30,7 @@ use Doctrine\ORM\EntityManager;
 use Eventum\Logger\LoggerTrait;
 use Monolog\Logger as MonologLogger;
 use PDO;
+use PDOStatement;
 use Setup;
 use Smarty;
 
@@ -120,7 +122,21 @@ class DebugBarManager
     public function registerPdo(PDO $pdo): PDO
     {
         if ($this->debugBar) {
-            $pdo = new TraceablePDO($pdo);
+            // TraceablePDO's constructor replaces Doctrine's statement class on the shared connection.
+            // Apply the tracing class only to statements prepared through this proxy.
+            $pdo = new class($pdo) extends TraceablePDO {
+                public function __construct(PDO $pdo)
+                {
+                    $this->pdo = $pdo;
+                }
+
+                public function prepare($statement, $driver_options = []): PDOStatement
+                {
+                    $driver_options[PDO::ATTR_STATEMENT_CLASS] = [TraceablePDOStatement::class, [$this]];
+
+                    return parent::prepare($statement, $driver_options);
+                }
+            };
             $this->debugBar->addCollector(new PDOCollector($pdo));
         }
 

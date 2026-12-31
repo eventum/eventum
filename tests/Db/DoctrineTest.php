@@ -14,12 +14,17 @@
 namespace Eventum\Test\Db;
 
 use Date_Helper;
+use DebugBar\DataCollector\PDO\TraceablePDO;
+use DebugBar\DebugBar;
+use Doctrine\DBAL\DriverManager;
 use Eventum\Db\Doctrine;
+use Eventum\DebugBarManager;
 use Eventum\Model\Entity;
 use Eventum\Model\Entity\Issue;
 use Eventum\Test\TestCase;
 use Eventum\Test\Traits\DoctrineTrait;
 use IssueSeeder;
+use ReflectionProperty;
 
 /**
  * TODO: datetime and timezone: http://docs.doctrine-project.org/projects/doctrine-orm/en/latest/cookbook/working-with-datetime.html
@@ -29,6 +34,25 @@ use IssueSeeder;
 class DoctrineTest extends TestCase
 {
     use DoctrineTrait;
+
+    /** @see https://github.com/eventum/eventum/pull/1060 */
+    public function testDebugBarAndDoctrineSharePdoConnection(): void
+    {
+        // DebugBar is disabled in CLI. Enable it only on this manager and connection.
+        $manager = new DebugBarManager();
+        $property = new ReflectionProperty($manager, 'debugBar');
+        $property->setAccessible(true);
+        $property->setValue($manager, new DebugBar());
+
+        $connection = DriverManager::getConnection($this->getEntityManager()->getConnection()->getParams());
+        $pdo = $manager->registerPdo($connection->getWrappedConnection());
+        $this->assertInstanceOf(TraceablePDO::class, $pdo);
+        $statement = $pdo->prepare('SELECT ?');
+        $statement->execute(['traced']);
+        $this->assertSame('traced', $statement->fetchColumn());
+        $this->assertCount(1, $pdo->getExecutedStatements());
+        $this->assertSame('doctrine', $connection->fetchOne('SELECT ?', ['doctrine']));
+    }
 
     public function testIssueCommits(): void
     {
