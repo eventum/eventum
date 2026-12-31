@@ -22,19 +22,6 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Template_Helper;
 
-/**
- * Class BaseController
- *
- * @property-read Helper\AssignHelper $assign
- * @property-read Helper\AttachHelper $attach
- * @property-read Helper\CsrfHelper $csrf
- * @property-read Helper\HtmlHelper $html
- * @property-read Helper\LoggerHelper $logger
- * @property-read Helper\MessagesHelper $messages
- * @property-read Helper\PlotHelper $plot
- * @property-read Helper\DbHelper $db
- * @property-read Helper\RepositoryHelper $repository
- */
 abstract class BaseController
 {
     use HelperTrait;

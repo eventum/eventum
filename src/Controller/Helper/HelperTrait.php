@@ -19,6 +19,33 @@ trait HelperTrait
 {
     use LazyPropertiesTrait;
 
+    /** @var AssignHelper */
+    protected $assign;
+
+    /** @var AttachHelper */
+    protected $attach;
+
+    /** @var CsrfHelper */
+    protected $csrf;
+
+    /** @var DbHelper */
+    protected $db;
+
+    /** @var HtmlHelper */
+    protected $html;
+
+    /** @var LoggerHelper */
+    protected $logger;
+
+    /** @var MessagesHelper */
+    protected $messages;
+
+    /** @var PlotHelper */
+    protected $plot;
+
+    /** @var RepositoryHelper */
+    protected $repository;
+
     private function initHelpers(): void
     {
         $lazyProperties = property_exists($this, 'lazyProperties') ? $this->lazyProperties : [];
