@@ -674,7 +674,7 @@ class User
                 $roles = Project::getAssocList($row['usr_id'], false, true);
                 $row['projects'] = array_keys($roles);
                 $row['roles'] = $roles;
-                $row['aliases'] = explode(',', $row['ual_email']);
+                $row['aliases'] = $row['ual_email'] === null ? [] : explode(',', $row['ual_email']);
             }
             unset($row);
 
