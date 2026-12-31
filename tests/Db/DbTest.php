@@ -16,7 +16,6 @@ namespace Eventum\Test\Db;
 use DB_Helper;
 use Eventum\Db\Adapter\AdapterInterface;
 use Eventum\Test\TestCase;
-use PDOException;
 use UnexpectedValueException;
 
 /**
@@ -219,13 +218,9 @@ class DbTest extends TestCase
     public function testGetPairRequiresTwoColumnsForNonEmptyResults(string $sql): void
     {
         $this->assertSame([], $this->db->getPair($sql . ' LIMIT 0'));
-        try {
-            $this->db->getPair($sql);
-            $this->fail('Expected getPair() to reject a row with the wrong column count');
-        } catch (PDOException $e) {
-            $this->assertSame('HY000', $e->getCode());
-            $this->assertStringContainsString('2 columns', $e->getMessage());
-        }
+        $this->expectException(UnexpectedValueException::class);
+        $this->expectExceptionMessage('getPair() requires exactly two columns');
+        $this->db->getPair($sql);
     }
 
     public function invalidPairColumns(): array

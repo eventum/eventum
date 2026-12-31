@@ -65,7 +65,16 @@ class PdoAdapter implements AdapterInterface
 
     public function getPair($query, $params = [])
     {
-        return $this->fetchAll($query, $params, PDO::FETCH_KEY_PAIR);
+        $stmt = $this->executeStatement($query, $params);
+        $pairs = [];
+        while (($row = $stmt->fetch(PDO::FETCH_NUM)) !== false) {
+            if (count($row) !== 2) {
+                throw new UnexpectedValueException('getPair() requires exactly two columns');
+            }
+            $pairs[$row[0]] = $row[1];
+        }
+
+        return $pairs;
     }
 
     public function getColumn($query, $params = [])
