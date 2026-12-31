@@ -49,9 +49,7 @@ abstract class ManageBaseController extends BaseController
             new LdapAdapter();
 
             return true;
-        } catch (LdapException $e) {
-            return false;
-        } catch (AuthException $e) {
+        } catch (LdapException|AuthException $e) {
             return false;
         }
     }

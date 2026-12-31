@@ -494,8 +494,7 @@ class Report
             // get the highest action times
             foreach ($sort_values as $performer => $values) {
                 arsort($values);
-                reset($values);
-                $data[key($values)][$performer]['rank'] = 1;
+                $data[array_key_first($values)][$performer]['rank'] = 1;
             }
         }
 
@@ -615,8 +614,7 @@ class Report
             // get the highest action times
             foreach ($sort_values as $performer => $values) {
                 arsort($values);
-                reset($values);
-                $data[key($values)][$performer]['rank'] = 1;
+                $data[array_key_first($values)][$performer]['rank'] = 1;
             }
         }
 

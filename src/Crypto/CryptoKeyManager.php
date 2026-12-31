@@ -114,7 +114,7 @@ final class CryptoKeyManager
             throw new CryptoException("Secret file corrupted: {$this->keyfile}");
         }
 
-        if (strpos($rawKey, $key) === false) {
+        if (strpos($rawKey, (string) $key) === false) {
             // on macOS, "require" loads previous version, even if clearstatcache is invoked
             throw new CryptoException("Could not re-read secret key: {$this->keyfile}");
         }

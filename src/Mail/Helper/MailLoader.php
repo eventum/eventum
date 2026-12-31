@@ -44,9 +44,7 @@ class MailLoader
             // retry with heuristic
             try {
                 Mime\Decode::splitMessage($raw, $headers, $content);
-            } catch (Mail\Exception\RuntimeException $e) {
-                static::fallbackMessageSplit($raw, $headers, $content);
-            } catch (Mail\Exception\InvalidArgumentException $e) {
+            } catch (Mail\Exception\RuntimeException|Mail\Exception\InvalidArgumentException $e) {
                 static::fallbackMessageSplit($raw, $headers, $content);
             }
         }

@@ -130,10 +130,7 @@ class AttachmentMigrateCommand extends BaseCommand
                 }
 
                 $totalSize += $fileSize;
-            } catch (FileNotFoundException $e) {
-                $this->writeln("<error>ERROR</error>: {$e->getMessage()}");
-                continue;
-            } catch (Exception $e) {
+            } catch (FileNotFoundException|Exception $e) {
                 $this->writeln("<error>ERROR</error>: {$e->getMessage()}");
                 continue;
             }

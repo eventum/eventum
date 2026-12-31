@@ -43,7 +43,7 @@ class EventManager
             $dispatcher->addSubscriber(new Subscriber\MailQueueListener());
             $dispatcher->addSubscriber(new Subscriber\CryptoSubscriber());
             if ($notifyDeprecated) {
-                trigger_deprecation('eventum/eventum', '3.10.2', 'Method "%s::%s" is deprecated', __CLASS__, __METHOD__);
+                trigger_deprecation('eventum/eventum', '3.10.2', 'Method "%s::%s" is deprecated', self::class, __METHOD__);
             }
         }
 
@@ -61,7 +61,7 @@ class EventManager
      */
     public static function dispatch($eventName, $event = null)
     {
-        trigger_deprecation('eventum/eventum', '3.10.2', 'Method "%s::%s" is deprecated, use ServiceContainer::dispatch', __CLASS__, __METHOD__);
+        trigger_deprecation('eventum/eventum', '3.10.2', 'Method "%s::%s" is deprecated, use ServiceContainer::dispatch', self::class, __METHOD__);
 
         return self::getEventDispatcher(false)->dispatch($event ?? new Event(), $eventName);
     }

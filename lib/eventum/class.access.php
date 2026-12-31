@@ -533,11 +533,8 @@ class Access
     public static function getAccessLevelName($level)
     {
         $access_levels = self::getAccessLevels();
-        if (isset($access_levels[$level])) {
-            return $access_levels[$level];
-        }
 
-        return null;
+        return $access_levels[$level] ?? null;
     }
 
     public static function getAccessList($issue_id)

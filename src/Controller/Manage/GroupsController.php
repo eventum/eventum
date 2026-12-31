@@ -92,7 +92,7 @@ class GroupsController extends ManageBaseController
 
         $this->tpl->assign(
             [
-                'user_options' => User::getActiveAssocList($prj_id, User::ROLE_CUSTOMER, true),
+                'user_options' => User::getActiveAssocList($prj_id, User::ROLE_CUSTOMER),
                 'list' => Group::getList(),
                 'project_list' => Project::getAll(),
                 'info' => $info,

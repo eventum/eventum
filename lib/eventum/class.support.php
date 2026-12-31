@@ -677,11 +677,11 @@ class Support
         $sort_order = self::getParam('sort_order');
         $rows = self::getParam('rows');
         $cookie = [
-            'rows' => $rows ? $rows : ServiceContainer::getConfig()['default_pager_size'],
+            'rows' => $rows ?: ServiceContainer::getConfig()['default_pager_size'],
             'pagerRow' => self::getParam('pagerRow'),
             'hide_associated' => self::getParam('hide_associated'),
-            'sort_by' => $sort_by ? $sort_by : 'sup_date',
-            'sort_order' => $sort_order ? $sort_order : 'DESC',
+            'sort_by' => $sort_by ?: 'sup_date',
+            'sort_order' => $sort_order ?: 'DESC',
             // quick filter form options
             'keywords' => self::getParam('keywords'),
             'sender' => self::getParam('sender'),

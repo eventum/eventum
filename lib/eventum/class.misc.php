@@ -542,7 +542,7 @@ class Misc
      */
     public static function generateRandom($size = 32)
     {
-        trigger_deprecation('eventum/eventum', '3.10.2', 'Method "%s::%s" is deprecated, use random_bytes', __CLASS__, __METHOD__);
+        trigger_deprecation('eventum/eventum', '3.10.2', 'Method "%s::%s" is deprecated, use random_bytes', self::class, __METHOD__);
 
         return random_bytes($size);
     }

@@ -143,11 +143,7 @@ class Note
             $sequence_number++;
         }
 
-        if (isset($issue_note_numbers[$issue_id][$note_id])) {
-            return $issue_note_numbers[$issue_id][$note_id];
-        }
-
-        return '#';
+        return $issue_note_numbers[$issue_id][$note_id] ?? '#';
     }
 
     /**
