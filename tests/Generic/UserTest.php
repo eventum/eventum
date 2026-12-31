@@ -22,8 +22,6 @@ class UserTest extends TestCase
 {
     public function testUserWithoutAliasesHasEmptyAliasList(): void
     {
-        $this->markTestSkipped('User::getDetails() returns an empty string as an alias when none exist.');
-
         $user = User::getDetails(UserSeeder::ACTIVE_ACCOUNT);
         $this->assertSame([], $user['aliases']);
     }
