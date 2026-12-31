@@ -18,6 +18,7 @@ use Eventum;
 use Eventum\Db\DatabaseException;
 use PDO;
 use PDOException;
+use PDOStatement;
 use UnexpectedValueException;
 
 class PdoAdapter implements AdapterInterface
@@ -156,6 +157,11 @@ class PdoAdapter implements AdapterInterface
      */
     private function fetchAll($query, $params, $fetchmode)
     {
+        return $this->executeStatement($query, $params)->fetchAll($fetchmode);
+    }
+
+    private function executeStatement(string $query, array $params): PDOStatement
+    {
         $stmt = $this->db->prepare($query);
         $this->convertParams($params);
         try {
@@ -164,7 +170,7 @@ class PdoAdapter implements AdapterInterface
             throw new DatabaseException($e->getMessage(), $e->getCode(), $e);
         }
 
-        return $stmt->fetchAll($fetchmode);
+        return $stmt;
     }
 
     /**
