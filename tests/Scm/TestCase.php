@@ -87,11 +87,7 @@ abstract class TestCase extends WebTestCase
         $em->flush();
 
         // flush cache to ensure doctrine has to fetch from db
-        foreach ($commit->getFiles() as $file) {
-            $em->clear(get_class($file));
-        }
-        $em->clear(get_class($commit));
-        $em->clear(get_class($commit->getIssue()));
+        $em->clear();
 
         return $commit;
     }
