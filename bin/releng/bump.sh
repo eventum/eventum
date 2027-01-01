@@ -11,13 +11,13 @@ cat <<EOF | patch -p1
 +++ b/CHANGELOG.md
 @@ -1,2 +1,8 @@
  # Eventum Issue Tracking System
- 
++
 +## [$new]
 +
 +See [Upgrading] for details on how to upgrade.
 +
 +[$new]: https://github.com/eventum/eventum/compare/v$old...master
-+
+ 
 EOF
 
 git commit -am "$new-dev"
