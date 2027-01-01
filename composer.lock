@@ -8303,23 +8303,23 @@
         },
         {
             "name": "willdurand/email-reply-parser",
-            "version": "2.9.0",
+            "version": "2.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/willdurand/EmailReplyParser.git",
-                "reference": "642bec19af70c2bf2f2611301349107fe2e6dd08"
+                "reference": "f25f8c6c3cb876112e3857eb3da15e38e44e4725"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/willdurand/EmailReplyParser/zipball/642bec19af70c2bf2f2611301349107fe2e6dd08",
-                "reference": "642bec19af70c2bf2f2611301349107fe2e6dd08",
+                "url": "https://api.github.com/repos/willdurand/EmailReplyParser/zipball/f25f8c6c3cb876112e3857eb3da15e38e44e4725",
+                "reference": "f25f8c6c3cb876112e3857eb3da15e38e44e4725",
                 "shasum": ""
             },
             "require": {
-                "php": ">=5.6.0"
+                "php": ">=7.4.0"
             },
             "require-dev": {
-                "phpunit/phpunit": "^4.8.35|^5.7"
+                "symfony/phpunit-bridge": "^5.0"
             },
             "type": "library",
             "extra": {
@@ -8349,9 +8349,9 @@
             ],
             "support": {
                 "issues": "https://github.com/willdurand/EmailReplyParser/issues",
-                "source": "https://github.com/willdurand/EmailReplyParser/tree/master"
+                "source": "https://github.com/willdurand/EmailReplyParser/tree/2.10.0"
             },
-            "time": "2020-03-24T16:04:10+00:00"
+            "time": "2022-01-30T20:56:36+00:00"
         },
         {
             "name": "xemlock/htmlpurifier-html5",
