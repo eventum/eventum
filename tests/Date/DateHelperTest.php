@@ -246,9 +246,6 @@ class DateHelperTest extends TestCase
      */
     public function testInvalidTimezone($ts, $tz, $exp): void
     {
-        if ($tz === 'EEST') {
-            $this->markTestSkipped('strftime cannot set EEST as the default timezone.');
-        }
         $date = Date_Helper::getFormattedDate($ts, $tz);
         $this->assertEquals($exp, $date);
     }
