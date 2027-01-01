@@ -168,7 +168,7 @@ abstract class BaseController
         $url = trim($url);
         if ($params) {
             $q = strpos($url, '?') !== false ? '&' : '?';
-            $url .= $q . http_build_query($params, null, '&');
+            $url .= $q . http_build_query($params, '', '&');
         }
 
         $uri = new Uri($url);
