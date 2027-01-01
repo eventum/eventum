@@ -3510,29 +3510,29 @@
         },
         {
             "name": "portphp/doctrine",
-            "version": "1.2.0",
+            "version": "1.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/portphp/doctrine.git",
-                "reference": "24e83d1c0be33b1985a607af7b4393150fd4cbd4"
+                "reference": "6dfec00093fed23e7aab71a03a6696eb32170414"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/portphp/doctrine/zipball/24e83d1c0be33b1985a607af7b4393150fd4cbd4",
-                "reference": "24e83d1c0be33b1985a607af7b4393150fd4cbd4",
+                "url": "https://api.github.com/repos/portphp/doctrine/zipball/6dfec00093fed23e7aab71a03a6696eb32170414",
+                "reference": "6dfec00093fed23e7aab71a03a6696eb32170414",
                 "shasum": ""
             },
             "require": {
                 "doctrine/common": "^2.13 || ^3.0",
-                "php": ">=5.6.0",
+                "php": ">=7.4",
                 "portphp/portphp": "^1.0.0"
             },
             "require-dev": {
                 "doctrine/cache": "^1.11",
                 "doctrine/mongodb-odm": "^2.0",
-                "doctrine/orm": "~2.8",
+                "doctrine/orm": "^2.8",
                 "ext-sqlite3": "*",
-                "phpunit/phpunit": "^5.2"
+                "phpunit/phpunit": "^9.5"
             },
             "type": "library",
             "extra": {
@@ -3570,35 +3570,34 @@
                 "issues": "https://github.com/portphp/portphp/issues",
                 "source": "https://github.com/portphp/doctrine"
             },
-            "time": "2022-03-06T17:43:03+00:00"
+            "time": "2022-08-16T09:21:00+00:00"
         },
         {
             "name": "portphp/portphp",
-            "version": "1.4.0",
+            "version": "1.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/portphp/portphp.git",
-                "reference": "5f4a6a90b0ed739f198f3477bc671ec4b1cb7c5e"
+                "reference": "686aaba59919460649c750268237c322804d8e12"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/portphp/portphp/zipball/5f4a6a90b0ed739f198f3477bc671ec4b1cb7c5e",
-                "reference": "5f4a6a90b0ed739f198f3477bc671ec4b1cb7c5e",
+                "url": "https://api.github.com/repos/portphp/portphp/zipball/686aaba59919460649c750268237c322804d8e12",
+                "reference": "686aaba59919460649c750268237c322804d8e12",
                 "shasum": ""
             },
             "require": {
-                "php": ">=5.6.0",
-                "psr/log": "~1.0",
-                "symfony/property-access": "^2.8 || ^3.0 || ^4.0 || ^5.0",
-                "symfony/validator": "^2.8 || ^3.0 || ^4.0 || ^5.0"
+                "php": ">=7.4",
+                "symfony/property-access": "^4.4 || ^5.4 || ^6.0 || ^7.0",
+                "symfony/validator": "^4.4 || ^5.4 || ^6.0 || ^7.0"
             },
             "require-dev": {
-                "doctrine/common": "^2.7",
+                "doctrine/common": "^2.7 || ^3.0",
                 "doctrine/instantiator": "^1.0.5",
                 "ext-iconv": "*",
                 "ext-mbstring": "*",
-                "phpspec/phpspec": "^3.0 || ^4.0",
-                "phpunit/phpunit": "^5.7 || ^6.0"
+                "phpspec/phpspec": "^7.2",
+                "phpunit/phpunit": "^9.5"
             },
             "type": "library",
             "extra": {
@@ -3608,8 +3607,7 @@
             },
             "autoload": {
                 "psr-4": {
-                    "Port\\": "src/",
-                    "Port\\Tests\\": "tests/"
+                    "Port\\": "src/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -3645,7 +3643,13 @@
                 "issues": "https://github.com/portphp/portphp/issues",
                 "source": "https://github.com/portphp/portphp"
             },
-            "time": "2019-11-25T08:52:08+00:00"
+            "funding": [
+                {
+                    "url": "https://github.com/ddeboer",
+                    "type": "github"
+                }
+            ],
+            "time": "2023-11-18T19:28:41+00:00"
         },
         {
             "name": "portphp/steps",
