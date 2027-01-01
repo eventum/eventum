@@ -290,9 +290,7 @@ class CustomFieldRepository extends BaseRepository
     {
         $fields = $this->getList();
 
-        $cf = $fields->filter(static function (Entity\CustomField $cf) use ($fld_id) {
-            return $cf->getId() === $fld_id;
-        })->first();
+        $cf = $fields->filter(static fn(Entity\CustomField $cf) => $cf->getId() === $fld_id)->first();
 
         if (!$cf) {
             return;

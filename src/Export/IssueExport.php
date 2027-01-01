@@ -52,12 +52,12 @@ class IssueExport
     {
         $converterStep = new ConverterStep();
         $dateTimeConverter = new DateTimeToStringValueConverter();
-        $converterStep->add(static function (array $item) use ($dateTimeConverter) {
+        $converterStep->add(static fn(array $item) =>
             // The importer is very limited:
             //  Issues can be imported to a project by uploading a CSV file with the columns title and description, in that order.
             //  The user uploading the CSV file will be set as the author of the imported issues.
             // https://docs.gitlab.com/ce/user/project/issues/csv_import.html
-            return [
+            [
                 'Title' => $item['summary'],
                 'Description' => $item['description'],
                 'Issue ID' => $item['id'],
@@ -65,8 +65,8 @@ class IssueExport
                 'State' => $item['status_id'],
                 'Created At (UTC)' => $dateTimeConverter($item['createdDate']),
                 'Updated At (UTC)' => $dateTimeConverter($item['updatedDate']),
-            ];
-        });
+            ]
+        );
 
         return $converterStep;
     }

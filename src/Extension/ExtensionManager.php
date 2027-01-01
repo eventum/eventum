@@ -77,9 +77,10 @@ final class ExtensionManager implements
      */
     public function getWorkflowClasses(): Generator
     {
-        return $this->createInstances('getAvailableWorkflows', static function (Provider\ExtensionProvider $extension) {
-            return $extension instanceof Provider\WorkflowProvider;
-        });
+        return $this->createInstances(
+            'getAvailableWorkflows',
+            static fn(Provider\ExtensionProvider $extension) => $extension instanceof Provider\WorkflowProvider
+        );
     }
 
     /**
@@ -87,9 +88,7 @@ final class ExtensionManager implements
      */
     public function getCustomFieldClasses(): Generator
     {
-        return $this->createInstances('getAvailableCustomFields', static function (Provider\ExtensionProvider $extension) {
-            return $extension instanceof Provider\CustomFieldProvider;
-        });
+        return $this->createInstances('getAvailableCustomFields', static fn(Provider\ExtensionProvider $extension) => $extension instanceof Provider\CustomFieldProvider);
     }
 
     /**
@@ -97,9 +96,7 @@ final class ExtensionManager implements
      */
     public function getCustomerClasses(): Generator
     {
-        return $this->createInstances('getAvailableCRMs', static function (Provider\ExtensionProvider $extension) {
-            return $extension instanceof Provider\CrmProvider;
-        });
+        return $this->createInstances('getAvailableCRMs', static fn(Provider\ExtensionProvider $extension) => $extension instanceof Provider\CrmProvider);
     }
 
     /**
@@ -107,9 +104,7 @@ final class ExtensionManager implements
      */
     public function getPartnerClasses(): Generator
     {
-        return $this->createInstances('getAvailablePartners', static function (Provider\ExtensionProvider $extension) {
-            return $extension instanceof Provider\PartnerProvider;
-        });
+        return $this->createInstances('getAvailablePartners', static fn(Provider\ExtensionProvider $extension) => $extension instanceof Provider\PartnerProvider);
     }
 
     /**
@@ -119,9 +114,7 @@ final class ExtensionManager implements
      */
     public function getSubscribers(): Generator
     {
-        return $this->createInstances(__FUNCTION__, static function (Provider\ExtensionProvider $extension) {
-            return $extension instanceof Provider\SubscriberProvider;
-        });
+        return $this->createInstances(__FUNCTION__, static fn(Provider\ExtensionProvider $extension) => $extension instanceof Provider\SubscriberProvider);
     }
 
     /**
@@ -130,9 +123,7 @@ final class ExtensionManager implements
     public function getAvailableAuthAdapters(): iterable
     {
         /** @var Provider\RouteProvider[] $extensions */
-        $extensions = $this->filterExtensions(static function (Provider\ExtensionProvider $extension) {
-            return $extension instanceof Provider\AuthAdapterProvider;
-        });
+        $extensions = $this->filterExtensions(static fn(Provider\ExtensionProvider $extension) => $extension instanceof Provider\AuthAdapterProvider);
 
         foreach ($extensions as $extension) {
             yield from new ArrayIterator($extension->getAvailableAuthAdapters());
@@ -142,9 +133,7 @@ final class ExtensionManager implements
     public function configureRoutes(RouteCollectionBuilder $routes): void
     {
         /** @var Provider\RouteProvider[] $extensions */
-        $extensions = $this->filterExtensions(static function (Provider\ExtensionProvider $extension) {
-            return $extension instanceof Provider\RouteProvider;
-        });
+        $extensions = $this->filterExtensions(static fn(Provider\ExtensionProvider $extension) => $extension instanceof Provider\RouteProvider);
 
         foreach ($extensions as $extension) {
             $extension->configureRoutes($routes);
@@ -154,9 +143,7 @@ final class ExtensionManager implements
     public function configureContainer(ContainerBuilder $container, LoaderInterface $loader): void
     {
         /** @var Provider\ConfigureContainerProvider[] $extensions */
-        $extensions = $this->filterExtensions(static function (Provider\ExtensionProvider $extension) {
-            return $extension instanceof Provider\ConfigureContainerProvider;
-        });
+        $extensions = $this->filterExtensions(static fn(Provider\ExtensionProvider $extension) => $extension instanceof Provider\ConfigureContainerProvider);
 
         foreach ($extensions as $extension) {
             $extension->configureContainer($container, $loader);
@@ -166,9 +153,7 @@ final class ExtensionManager implements
     public function containerConfigurator(ContainerConfigurator $configurator): void
     {
         /** @var Provider\ContainerConfiguratorProvider[] $extensions */
-        $extensions = $this->filterExtensions(static function (Provider\ExtensionProvider $extension) {
-            return $extension instanceof Provider\ContainerConfiguratorProvider;
-        });
+        $extensions = $this->filterExtensions(static fn(Provider\ExtensionProvider $extension) => $extension instanceof Provider\ContainerConfiguratorProvider);
 
         foreach ($extensions as $extension) {
             $extension->containerConfigurator($configurator);

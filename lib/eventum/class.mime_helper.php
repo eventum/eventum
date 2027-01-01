@@ -77,9 +77,7 @@ class Mime_Helper
 
             $qq = preg_replace_callback(
                 '/([\x80-\xFF]|[\x21-\x2F]|[\xFC]|\[|\])/',
-                static function ($m) {
-                    return '=' . strtoupper(dechex(ord(stripslashes($m[1]))));
-                },
+                static fn($m) => '=' . strtoupper(dechex(ord(stripslashes($m[1])))),
                 $matches[1]
             );
             $address = '=?UTF-8?Q?' .
@@ -216,9 +214,7 @@ class Mime_Helper
     public static function encodeValue($hdr_value, $charset = 'UTF-8'): string
     {
         preg_match_all('/(\w*[\x80-\xFF]+\w*)/', $hdr_value, $matches);
-        $cb = static function ($m) {
-            return '=' . strtoupper(dechex(ord($m[1])));
-        };
+        $cb = static fn($m) => '=' . strtoupper(dechex(ord($m[1])));
         foreach ($matches[1] as $value) {
             $replacement = preg_replace_callback('/([\x80-\xFF])/', $cb, $value);
             $hdr_value = str_replace($value, '=?' . $charset . '?Q?' . $replacement . '?=', $hdr_value);

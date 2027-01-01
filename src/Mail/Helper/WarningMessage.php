@@ -57,9 +57,7 @@ class WarningMessage
         }
 
         $this->modifyContent(
-            function ($content) use ($warning) {
-                return $warning . "\n\n" . $content;
-            }
+            fn($content) => $warning . "\n\n" . $content
         );
     }
 

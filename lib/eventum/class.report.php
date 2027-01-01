@@ -390,9 +390,7 @@ class Report
                 }
             }
 
-            $sort_function = static function ($a, $b) {
-                return strcasecmp($a['customer_name'], $b['customer_name']);
-            };
+            $sort_function = static fn($a, $b) => strcasecmp($a['customer_name'], $b['customer_name']);
             usort($issues['closed'], $sort_function);
             usort($issues['other'], $sort_function);
         }

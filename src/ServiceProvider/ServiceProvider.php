@@ -33,17 +33,11 @@ class ServiceProvider implements ServiceProviderInterface
 {
     public function register(Container $app): void
     {
-        $app['logger'] = static function ($app) {
-            return $app[LoggerInterface::class];
-        };
+        $app['logger'] = static fn($app) => $app[LoggerInterface::class];
 
-        $app['config'] = static function () {
-            return Setup::initialize();
-        };
+        $app['config'] = static fn() => Setup::initialize();
 
-        $app['db'] = static function ($app) {
-            return $app[PdoAdapter::class];
-        };
+        $app['db'] = static fn($app) => $app[PdoAdapter::class];
 
         $app[PdoAdapter::class] = static function ($app) {
             /** @var Connection $conn */
@@ -65,17 +59,11 @@ class ServiceProvider implements ServiceProviderInterface
             return $em;
         };
 
-        $app[Connection::class] = static function ($app) {
-            return $app[EntityManagerInterface::class]->getConnection();
-        };
+        $app[Connection::class] = static fn($app) => $app[EntityManagerInterface::class]->getConnection();
 
-        $app[KernelInterface::class] = static function () {
-            return new Kernel($_SERVER['APP_ENV'], (bool)$_SERVER['APP_DEBUG']);
-        };
+        $app[KernelInterface::class] = static fn() => new Kernel($_SERVER['APP_ENV'], (bool)$_SERVER['APP_DEBUG']);
 
-        $app[Request::class] = static function () {
-            return Request::createFromGlobals();
-        };
+        $app[Request::class] = static fn() => Request::createFromGlobals();
 
         $app[Application::class] = static function ($app) {
             $kernel = $app[KernelInterface::class];
@@ -105,8 +93,6 @@ class ServiceProvider implements ServiceProviderInterface
             return new ExtensionManager($extensions);
         };
 
-        $app[MessageIdGenerator::class] = static function () {
-            return new MessageIdGenerator(Setup::getHostname());
-        };
+        $app[MessageIdGenerator::class] = static fn() => new MessageIdGenerator(Setup::getHostname());
     }
 }

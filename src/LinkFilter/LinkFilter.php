@@ -60,9 +60,7 @@ class LinkFilter
         foreach ($this->rules as $rule) {
             [$pattern, $handler] = $rule;
             if (is_callable($handler)) {
-                $text = (string)preg_replace_callback($pattern, function ($text) use ($handler) {
-                    return $handler($text, $this->request);
-                }, $text);
+                $text = (string)preg_replace_callback($pattern, fn($text) => $handler($text, $this->request), $text);
             } else {
                 $text = preg_replace($pattern, $handler, $text);
             }
