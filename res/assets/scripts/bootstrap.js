@@ -9,6 +9,7 @@
  * that were distributed with this source code.
  */
 
+import Cookies from "js-cookie";
 import { ExpandableCell } from "./ExpandableCell.js";
 import { CustomField } from "./CustomField.js";
 import { GrowingFileField } from "./GrowingFileField.js";
@@ -33,7 +34,7 @@ window.ExpandableCell = new ExpandableCell();
 window.CustomField = new CustomField();
 window.GrowingFileField = new GrowingFileField();
 window.Validation = new Validation();
-window.Cookie = new Cookie(Cookies.noConflict());
+window.Cookie = new Cookie(Cookies);
 
 // pages
 window.select_project = new SelectProject();
