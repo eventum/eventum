@@ -1,5 +1,11 @@
 # Eventum Issue Tracking System
 
+## [3.11.0]
+
+See [Upgrading] for details on how to upgrade.
+
+[3.11.0]: https://github.com/eventum/eventum/compare/v3.10.16...master
+
 ## [3.10.16] - 2026-12-31
 
 See [Upgrading] for details on how to upgrade.
