@@ -224,7 +224,7 @@ class Date_Helper
     {
         $date = self::getDateTime($ts, $timezone);
 
-        return self::formatLocalized($date, '%a, %d %b %Y, %H:%M:%S %Z');
+        return self::formatLocalized($date, true);
     }
 
     /**
@@ -254,7 +254,7 @@ class Date_Helper
 
         $date = self::getDateTime($ts, $timezone);
 
-        return self::formatLocalized($date, '%d %b %Y');
+        return self::formatLocalized($date, false);
     }
 
     /**
@@ -411,34 +411,21 @@ class Date_Helper
         return [$value, $display];
     }
 
-    /**
-     * Format $date under current locale. Uses strftime format.
-     *
-     * @param DateTime $date
-     * @param string $fmt strftime date format
-     * @return string
-     */
-    private static function formatLocalized($date, $fmt)
+    private static function formatLocalized(DateTime $date, bool $includeTime): string
     {
-        // use gmstrftime for GMT timezone, this matches expectations
-        $offset = $date->getTimezone()->getOffset($date);
-        if ($offset == 0) {
-            return gmstrftime($fmt, $date->getTimestamp());
+        $locale = setlocale(LC_TIME, 0);
+        $pattern = $includeTime ? 'EEE, dd MMM yyyy' : 'dd MMM yyyy';
+        $formatted = IntlDateFormatter::formatObject($date, $pattern, $locale === 'C' ? 'en_US' : $locale);
+        if ($formatted === false) {
+            // ICU does not recognize all PHP timezone abbreviations (e.g. EEST).
+            $formatted = $date->format($includeTime ? 'D, d M Y' : 'd M Y');
+        }
+        if (!$includeTime) {
+            return $formatted;
         }
 
-        // as can't tell strftime timezone, set default timezone temporarily
-        // set tz only if it differs
-        $current_tz = date_default_timezone_get();
-        $tz = $date->getTimezone()->getName();
-        if ($current_tz != $tz) {
-            date_default_timezone_set($tz);
-            unset($tz);
-        }
-        $res = strftime($fmt, $date->getTimestamp());
-        if (!isset($tz)) {
-            date_default_timezone_set($current_tz);
-        }
+        $zone = $date->getOffset() === 0 ? 'GMT' : $date->format('T');
 
-        return $res;
+        return $formatted . $date->format(', H:i:s ') . $zone;
     }
 }
