@@ -1,5 +1,6 @@
 const mix = require('laravel-mix');
 const collect = require('collect.js');
+const { existsSync } = require('fs');
 
 /*
  |--------------------------------------------------------------------------
@@ -53,7 +54,8 @@ mix.scripts([
     'node_modules/jquery-ui/ui/ie.js',
 
     'node_modules/jquery-ui/ui/disable-selection.js',
-    'node_modules/jquery-ui/ui/escape-selector.js',
+    ...(existsSync('node_modules/jquery-ui/ui/escape-selector.js')
+        ? ['node_modules/jquery-ui/ui/escape-selector.js'] : []),
     'node_modules/jquery-ui/ui/form.js',
     'node_modules/jquery-ui/ui/form-reset-mixin.js',
     'node_modules/jquery-ui/ui/labels.js',
