@@ -1,5 +1,5 @@
 monolog:
-  channels: [ "auth" ]
+  channels: [ "auth", "cli" ]
   handlers:
     error_mailer:
       type: service
@@ -16,6 +16,12 @@ monolog:
       type: stream
       path: "%kernel.logs_dir%/%kernel.environment%.auth.log"
       channels: ["auth"]
+    cli:
+      type: stream
+      path: "%kernel.logs_dir%/cli.log"
+      level: info
+      file_permission: 0640
+      channels: ["cli"]
     deprecation:
       type: stream
       path: "%kernel.logs_dir%/%kernel.environment%.deprecations.log"
