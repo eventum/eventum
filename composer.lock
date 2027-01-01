@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5dd57f00aba30fd952a44966f689c614",
+    "content-hash": "666dd5fe482568237aa5a70bc43cc12c",
     "packages": [
         {
             "name": "cakephp/core",
@@ -1889,38 +1889,40 @@
             "time": "2019-09-02T11:29:32+00:00"
         },
         {
-            "name": "horde/text-flowed",
-            "version": "dev-patch-1",
+            "name": "horde/text_flowed",
+            "version": "v3.0.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/glensc/php-Horde_Text_Flowed.git",
-                "reference": "ad30eea8e427aba1219d3b8b52750b7d04a60a91"
+                "url": "https://github.com/horde/Text_Flowed.git",
+                "reference": "c5d906082c905279b5b51f381e68fc85addea501"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/glensc/php-Horde_Text_Flowed/zipball/ad30eea8e427aba1219d3b8b52750b7d04a60a91",
-                "reference": "ad30eea8e427aba1219d3b8b52750b7d04a60a91",
+                "url": "https://api.github.com/repos/horde/Text_Flowed/zipball/c5d906082c905279b5b51f381e68fc85addea501",
+                "reference": "c5d906082c905279b5b51f381e68fc85addea501",
                 "shasum": ""
             },
             "require": {
-                "pear-pear.horde.org/horde_util": "^2",
-                "php": "^5.3 || ^7"
-            },
-            "replace": {
-                "pear-horde/horde_text_flowed": "self.version",
-                "pear-pear.horde.org/horde_text_flowed": "self.version"
-            },
-            "suggest": {
-                "pear-pear.horde.org/Horde_Test": "^2.1"
+                "horde/util": "^3 || dev-FRAMEWORK_6_0",
+                "php": "^7.4 || ^8"
             },
             "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-FRAMEWORK_6_0": "3.x-dev"
+                }
+            },
             "autoload": {
                 "psr-0": {
                     "Horde_Text_Flowed": "lib/"
+                },
+                "psr-4": {
+                    "Horde\\Text\\Flowed\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "LGPL-2.1"
+                "LGPL-2.1-only"
             ],
             "authors": [
                 {
@@ -1932,31 +1934,30 @@
             "description": "Flowed text library",
             "homepage": "https://www.horde.org/libraries/Horde_Text_Flowed",
             "support": {
-                "source": "https://github.com/glensc/php-Horde_Text_Flowed/tree/patch-1"
+                "source": "https://github.com/horde/Text_Flowed/tree/v3.0.0"
             },
-            "time": "2017-11-11T00:00:00+00:00"
+            "time": "2026-06-27T00:00:00+00:00"
         },
         {
             "name": "horde/util",
-            "version": "dev-patch-1",
+            "version": "v3.0.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/glensc/php-Horde_Util.git",
-                "reference": "b9e6f35a9b503469afe3f25e7d78c8b8dc7e1666"
+                "url": "https://github.com/horde/Util.git",
+                "reference": "ff7befd7ffbdf55b1c02ea88144b752a46c58880"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/glensc/php-Horde_Util/zipball/b9e6f35a9b503469afe3f25e7d78c8b8dc7e1666",
-                "reference": "b9e6f35a9b503469afe3f25e7d78c8b8dc7e1666",
+                "url": "https://api.github.com/repos/horde/Util/zipball/ff7befd7ffbdf55b1c02ea88144b752a46c58880",
+                "reference": "ff7befd7ffbdf55b1c02ea88144b752a46c58880",
                 "shasum": ""
             },
             "require": {
                 "ext-dom": "*",
-                "php": "^5.3 || ^7"
+                "php": "^7.4 || ^8"
             },
-            "replace": {
-                "pear-horde/horde_util": "self.version",
-                "pear-pear.horde.org/horde_util": "self.version"
+            "require-dev": {
+                "horde/imap_client": "^3 || dev-FRAMEWORK_6_0"
             },
             "suggest": {
                 "ext-ctype": "*",
@@ -1966,27 +1967,35 @@
                 "ext-json": "*",
                 "ext-mbstring": "*",
                 "ext-xml": "*",
-                "pear-pear.horde.org/Horde_Imap_Client": "^2",
-                "pear-pear.horde.org/Horde_Test": "^2.1"
+                "horde/imap_client": "^3 || dev-FRAMEWORK_6_0"
             },
             "type": "library",
-            "autoload": {
-                "psr-0": {
-                    "Horde": "lib/"
+            "extra": {
+                "branch-alias": {
+                    "dev-FRAMEWORK_6_0": "3.x-dev"
                 }
             },
+            "autoload": {
+                "psr-4": {
+                    "Horde\\Util\\": "src/"
+                },
+                "classmap": [
+                    "lib/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "LGPL-2.1"
+                "LGPL-2.1-only"
             ],
             "authors": [
                 {
-                    "name": "Chuck Hagenbuch",
-                    "email": "chuck@horde.org",
+                    "name": "Jan Schneider",
+                    "email": "jan@horde.org",
                     "role": "lead"
                 },
                 {
-                    "name": "Jan Schneider",
-                    "email": "jan@horde.org",
+                    "name": "Chuck Hagenbuch",
+                    "email": "chuck@horde.org",
                     "role": "lead"
                 },
                 {
@@ -1998,9 +2007,10 @@
             "description": "Utility library",
             "homepage": "https://www.horde.org/libraries/Horde_Util",
             "support": {
-                "source": "https://github.com/glensc/php-Horde_Util/tree/patch-1"
+                "issues": "https://github.com/horde/Util/issues",
+                "source": "https://github.com/horde/Util/tree/v3.0.1"
             },
-            "time": "2017-11-11T00:00:00+00:00"
+            "time": "2026-07-01T00:00:00+00:00"
         },
         {
             "name": "laminas/laminas-config",
@@ -9516,25 +9526,9 @@
             "time": "2024-11-07T12:34:41+00:00"
         }
     ],
-    "aliases": [
-        {
-            "package": "horde/text-flowed",
-            "version": "dev-patch-1",
-            "alias": "2.0.3",
-            "alias_normalized": "2.0.3.0"
-        },
-        {
-            "package": "horde/util",
-            "version": "dev-patch-1",
-            "alias": "2.5.8",
-            "alias_normalized": "2.5.8.0"
-        }
-    ],
+    "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "horde/text-flowed": 20,
-        "horde/util": 20
-    },
+    "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
