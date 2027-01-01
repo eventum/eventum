@@ -17,7 +17,7 @@ use APIAuthToken;
 use Auth;
 use AuthCookie;
 use DateTime;
-use Eventum\Monolog\Logger;
+use Eventum\ServiceContainer;
 use Exception;
 use Misc;
 use PhpXmlRpc;
@@ -56,7 +56,7 @@ class XmlRpcServer
         $this->api = $api;
         $this->reflectionClass = new ReflectionClass($this->api);
         $this->encoder = new PhpXmlRpc\Encoder();
-        $this->logger = Logger::cli();
+        $this->logger = ServiceContainer::getLogger('cli');
 
         $services = $this->getXmlRpcMethodSignatures();
         $this->server = new PhpXmlRpc\Server($services, false);
