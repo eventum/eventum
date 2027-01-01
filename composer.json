@@ -176,6 +176,7 @@
             "yarn run assets:development"
         ],
         "start": [
+            "Composer\\Config::disableProcessTimeout",
             "@composer assets",
             "@composer serve"
         ],
