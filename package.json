@@ -27,7 +27,7 @@
     "dropzone": "^4.3.0",
     "file-reader-wrapper": "^0.9.10",
     "font-awesome": "^4.7.0",
-    "jquery": "1.9.x",
+    "jquery": "3.5.x",
     "jquery-form": "^4.3.0",
     "jquery-ui": "^1.13.2",
     "js-cookie": "^3.0.7",
