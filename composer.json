@@ -180,6 +180,10 @@
         ],
         "rector:check": "rector process --dry-run",
         "rector:fix": "rector process",
+        "serve": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php -S 127.0.0.1:${PORT:-8012} -t htdocs"
+        ],
         "openurl": "open http://eventum.127.0.0.1.xip.io:8012/",
         "test": "simple-phpunit ${PHPUNIT_EXCLUDE_GROUP:+--exclude-group=\"$PHPUNIT_EXCLUDE_GROUP\"}"
     },
