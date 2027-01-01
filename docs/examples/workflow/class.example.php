@@ -18,6 +18,8 @@ use Eventum\Mail\MailMessage;
 /**
  * Example workflow backend class. For example purposes it will print what
  * method is called.
+ *
+ * @deprecated Use extension events instead of workflow backends.
  */
 class Example_Workflow_Backend extends Abstract_Workflow_Backend
 {
