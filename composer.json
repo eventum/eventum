@@ -178,6 +178,10 @@
             "yarn",
             "yarn run assets:development"
         ],
+        "start": [
+            "@composer assets",
+            "@composer serve"
+        ],
         "rector:check": "rector process --dry-run",
         "rector:fix": "rector process",
         "serve": [
