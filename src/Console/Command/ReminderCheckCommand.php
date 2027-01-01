@@ -72,9 +72,7 @@ class ReminderCheckCommand extends BaseCommand
      */
     private function checkReminders(): void
     {
-        $filter = function ($reminder) {
-            return $this->filteroutWeekends($reminder);
-        };
+        $filter = fn($reminder) => $this->filteroutWeekends($reminder);
         $reminders = array_filter(Reminder::getList(), $filter);
 
         foreach ($reminders as $reminder) {

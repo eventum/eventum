@@ -350,9 +350,7 @@ class Time_Tracking
         }
 
         usort($total_time_by_user,
-            static function ($a, $b) {
-                return $a['time_spent'] < $b['time_spent'];
-            }
+            static fn($a, $b) => $a['time_spent'] < $b['time_spent']
         );
 
         foreach ($total_time_by_user as &$item) {

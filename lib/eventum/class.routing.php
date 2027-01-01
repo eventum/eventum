@@ -460,9 +460,7 @@ class Routing
             } else {
                 $host_aliases = explode(' ', $settings['host_alias']);
             }
-            $host_aliases = implode('|', array_map(static function ($s) {
-                return quotemeta($s);
-            }, $host_aliases));
+            $host_aliases = implode('|', array_map(static fn($s) => quotemeta($s), $host_aliases));
 
             $mail_domain = '(?:' . $mail_domain . '|' . $host_aliases . ')';
         }

@@ -90,9 +90,9 @@ abstract class AbstractMigration extends PhinxAbstractMigration
      */
     public function table($tableName, $options = []): Table
     {
-        $options['engine'] = $options['engine'] ?? $this->engine;
-        $options['charset'] = $options['charset'] ?? $this->charset;
-        $options['collation'] = $options['collation'] ?? $this->collation;
+        $options['engine'] ??= $this->engine;
+        $options['charset'] ??= $this->charset;
+        $options['collation'] ??= $this->collation;
 
         return parent::table($tableName, $options);
     }

@@ -53,16 +53,16 @@ class MarkdownServiceProvider implements ServiceProviderInterface
 
     public function register(Container $app): void
     {
-        $app[Markdown\MarkdownRendererInterface::RENDER_BLOCK] = function ($app) {
-            return new Markdown\MarkdownRenderer($this->createConverter(false), $app[HTMLPurifier::class]);
-        };
-        $app[Markdown\MarkdownRendererInterface::RENDER_INLINE] = function ($app) {
-            return new Markdown\MarkdownRenderer($this->createConverter(true), $app[HTMLPurifier::class]);
-        };
+        $app[Markdown\MarkdownRendererInterface::RENDER_BLOCK] = fn($app) => new Markdown\MarkdownRenderer(
+            $this->createConverter(false),
+            $app[HTMLPurifier::class]
+        );
+        $app[Markdown\MarkdownRendererInterface::RENDER_INLINE] = fn($app) => new Markdown\MarkdownRenderer(
+            $this->createConverter(true),
+            $app[HTMLPurifier::class]
+        );
 
-        $app[HTMLPurifier::class] = static function () {
-            return self::createPurifier();
-        };
+        $app[HTMLPurifier::class] = static fn() => self::createPurifier();
     }
 
     private function createConverter(bool $inline): MarkdownConverter

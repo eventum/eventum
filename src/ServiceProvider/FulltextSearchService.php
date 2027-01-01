@@ -25,9 +25,7 @@ class FulltextSearchService implements ServiceProviderInterface
 {
     public function register(Container $app): void
     {
-        $app[SphinxConfig::class] = static function ($app) {
-            return new SphinxConfig($app['config']);
-        };
+        $app[SphinxConfig::class] = static fn($app) => new SphinxConfig($app['config']);
 
         $app[SphinxClient::class] = static function ($app) {
             /** @var SphinxConfig $config */
@@ -39,13 +37,9 @@ class FulltextSearchService implements ServiceProviderInterface
             return $sphinx;
         };
 
-        $app[MySQL_Fulltext_Search::class] = static function ($app) {
-            return new MySQL_Fulltext_Search($app['db']);
-        };
+        $app[MySQL_Fulltext_Search::class] = static fn($app) => new MySQL_Fulltext_Search($app['db']);
 
-        $app[Sphinx_Fulltext_Search::class] = static function ($app) {
-            return new Sphinx_Fulltext_Search($app[SphinxClient::class]);
-        };
+        $app[Sphinx_Fulltext_Search::class] = static fn($app) => new Sphinx_Fulltext_Search($app[SphinxClient::class]);
 
         $app[Abstract_Fulltext_Search::class] = static function ($app) {
             $className = $app['config']['fulltext_search_class'];

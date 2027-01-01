@@ -618,9 +618,10 @@ class Project
                 if (!empty($contract_id)) {
                     try {
                         $contract = $crm->getContract($contract_id);
-                        $contact_ids = array_map(static function ($element) {
-                            return $element->getContactID();
-                        }, $contract->getContacts());
+                        $contact_ids = array_map(
+                            static fn($element) => $element->getContactID(),
+                            $contract->getContacts()
+                        );
                     } catch (CRMException $e) {
                     }
                 } elseif (!empty($customer_id)) {

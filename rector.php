@@ -18,4 +18,6 @@ return RectorConfig::configure()
     ->withRules([
         \Eventum\Rector\ReplaceSuppressedCountWithEmptyAndCountRector::class,
     ])
-    ->withPhpSets();
+    ->withPhpSets(
+        php74: true,
+    );

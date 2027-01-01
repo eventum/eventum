@@ -129,7 +129,7 @@ class GitlabPayload implements PayloadInterface
 
     public function getTitle(): ?string
     {
-        return $this->getIssueTitle() ?: $this->getMergeRequestTitle() ?: $this->getCommitTitle() ?: null;
+        return ($this->getIssueTitle() ?: $this->getMergeRequestTitle() ?: $this->getCommitTitle()) ?: null;
     }
 
     public function getIssueTitle(): ?string

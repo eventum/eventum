@@ -483,9 +483,7 @@ class CustomField
 
     public function getIssueOptionValues(int $issue_id): Collection
     {
-        return $this->getIssueCustomFields($issue_id)->map(static function (IssueCustomField $icf) {
-            return $icf->getValue();
-        });
+        return $this->getIssueCustomFields($issue_id)->map(static fn(IssueCustomField $icf) => $icf->getValue());
     }
 
     /**
@@ -514,9 +512,7 @@ class CustomField
     public function updateIssueCustomField(int $issue_id, string $value): IssueCustomField
     {
         return $this->getIssueCustomFields($issue_id)
-            ->filter(function (IssueCustomField $icf) use ($value) {
-                return $icf->getValue() === $value;
-            })
+            ->filter(fn(IssueCustomField $icf) => $icf->getValue() === $value)
             ->first() ?: $this->addIssueCustomField($issue_id, $value);
     }
 
@@ -564,9 +560,7 @@ class CustomField
             return [];
         }
 
-        return $this->projects->map(static function (ProjectCustomField $pcf) {
-            return $pcf->getProject()->getId();
-        })->toArray();
+        return $this->projects->map(static fn(ProjectCustomField $pcf) => $pcf->getProject()->getId())->toArray();
     }
 
     /**
@@ -578,9 +572,7 @@ class CustomField
             return [];
         }
 
-        return $this->projects->map(static function (ProjectCustomField $pcf) {
-            return $pcf->getProject()->getTitle();
-        })->toArray();
+        return $this->projects->map(static fn(ProjectCustomField $pcf) => $pcf->getProject()->getTitle())->toArray();
     }
 
     public function addProjectCustomField(ProjectCustomField $pcf): self
@@ -615,9 +607,7 @@ class CustomField
     public function getDisplayValue(int $issue_id): string
     {
         $values = $this->getIssueCustomFields($issue_id)
-            ->map(static function (IssueCustomField $icf) {
-                return $icf->getDisplayValue();
-            });
+            ->map(static fn(IssueCustomField $icf) => $icf->getDisplayValue());
 
         return implode(', ', $values->toArray());
     }

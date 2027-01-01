@@ -134,9 +134,7 @@ class Misc
      */
     public static function lowercase($mixed, $encoding = 'UTF-8')
     {
-        $converter = static function ($str) use ($encoding) {
-            return mb_convert_case($str, MB_CASE_LOWER, $encoding);
-        };
+        $converter = static fn($str) => mb_convert_case($str, MB_CASE_LOWER, $encoding);
 
         return self::walk($mixed, $converter);
     }
@@ -149,9 +147,7 @@ class Misc
      */
     public static function trim($mixed)
     {
-        $converter = static function ($str) {
-            return trim($str);
-        };
+        $converter = static fn($str) => trim($str);
 
         return self::walk($mixed, $converter);
     }
@@ -429,9 +425,7 @@ class Misc
     public static function formatReply($str): string
     {
         $lines = explode("\n", str_replace("\r", '', $str));
-        $lines = array_map(static function ($s) {
-            return self::indent($s);
-        }, $lines);
+        $lines = array_map(static fn($s) => self::indent($s), $lines);
 
         return implode("\n", $lines);
     }
