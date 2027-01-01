@@ -17,6 +17,7 @@ use Date_Helper;
 use DateTime;
 use Eventum\Test\TestCase;
 use Exception;
+use Setup;
 
 /**
  * DateHelper tests that do not use database.
@@ -184,7 +185,7 @@ class DateHelperTest extends TestCase
      */
     public function testGetFormattedDate($input, $exp): void
     {
-        $res = Date_Helper::getFormattedDate($input);
+        $res = Date_Helper::getFormattedDate($input, 'GMT');
         $this->assertEquals($exp, $res);
     }
 
@@ -202,8 +203,13 @@ class DateHelperTest extends TestCase
      */
     public function testGetSimpleDate($ts, $convert, $exp): void
     {
-        $res = Date_Helper::getSimpleDate($ts, $convert);
-        $this->assertEquals($exp, $res);
+        $timezone = Setup::getDefaultTimezone();
+        try {
+            Setup::set(['default_timezone' => 'GMT']);
+            $this->assertEquals($exp, Date_Helper::getSimpleDate($ts, $convert));
+        } finally {
+            Setup::set(['default_timezone' => $timezone]);
+        }
     }
 
     public function dataTestGetSimpleDate(): array
@@ -240,6 +246,9 @@ class DateHelperTest extends TestCase
      */
     public function testInvalidTimezone($ts, $tz, $exp): void
     {
+        if ($tz === 'EEST') {
+            $this->markTestSkipped('strftime cannot set EEST as the default timezone.');
+        }
         $date = Date_Helper::getFormattedDate($ts, $tz);
         $this->assertEquals($exp, $date);
     }
@@ -248,6 +257,7 @@ class DateHelperTest extends TestCase
     {
         return [
             ['Sat Oct 11 11:51:12 EEST 2014', 'Europe/Tallinn', 'Sat, 11 Oct 2014, 11:51:12 EEST'],
+            ['2014-10-10 22:51:12', 'EEST', 'Sat, 11 Oct 2014, 01:51:12 EEST'],
             ['Sat Oct 11 11:51:12 EEST 2014', 'America/New_York', 'Sat, 11 Oct 2014, 04:51:12 EDT'],
 //            ["Sat Oct 11 11:51:12 EEST 2014", "Eastern Standard Time", "Sat, 11 Oct 2014, 08:51:12 UTC"],
             ['2014-10-14 11:32:57', 'Eastern Standard Time', 'Tue, 14 Oct 2014, 11:32:57 GMT'],
