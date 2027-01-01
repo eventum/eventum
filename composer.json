@@ -17,7 +17,7 @@
         }
     ],
     "require": {
-        "php": "^7.3.0 || ~8.0 || ~8.1 || ~8.2",
+        "php": "~7.4.0 || ~8.0 || ~8.1 || ~8.2",
         "ext-ctype": "*",
         "ext-dom": "*",
         "ext-fileinfo": "*",
@@ -126,7 +126,7 @@
     "config": {
         "autoloader-suffix": "EventumCore",
         "platform": {
-            "php": "7.3.0"
+            "php": "7.4.33"
         },
         "sort-packages": true,
         "allow-plugins": {
