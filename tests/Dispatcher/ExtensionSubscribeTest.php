@@ -38,19 +38,17 @@ class ExtensionSubscribeTest extends TestCase
             $dispatcher->addSubscriber($subscriber);
         }
 
-        $event = new Event();
+        $event = new StoreEvent();
         $dispatcher->dispatch($event, self::RESPONSE);
         $dispatcher->dispatch($event, self::NAME);
 
-        $id = StoreSubscriber::class;
-        $res = $event->{$id};
         $exp = [
             'onKernelResponsePre',
             'onKernelResponsePost',
             'onStoreOrder',
         ];
 
-        $this->assertEquals($exp, $res);
+        $this->assertEquals($exp, $event->calls);
     }
 }
 
@@ -72,15 +70,13 @@ class Extension2 implements Provider\SubscriberProvider
     }
 }
 
+class StoreEvent extends Event
+{
+    public $calls = [];
+}
+
 class StoreSubscriber implements EventSubscriberInterface
 {
-    private $id;
-
-    public function __construct()
-    {
-        $this->id = __CLASS__;
-    }
-
     public static function getSubscribedEvents(): array
     {
         return [
@@ -92,18 +88,18 @@ class StoreSubscriber implements EventSubscriberInterface
         ];
     }
 
-    public function onKernelResponsePre(Event $event): void
+    public function onKernelResponsePre(StoreEvent $event): void
     {
-        $event->{$this->id}[] = __FUNCTION__;
+        $event->calls[] = __FUNCTION__;
     }
 
-    public function onKernelResponsePost(Event $event): void
+    public function onKernelResponsePost(StoreEvent $event): void
     {
-        $event->{$this->id}[] = __FUNCTION__;
+        $event->calls[] = __FUNCTION__;
     }
 
-    public function onStoreOrder(Event $event): void
+    public function onStoreOrder(StoreEvent $event): void
     {
-        $event->{$this->id}[] = __FUNCTION__;
+        $event->calls[] = __FUNCTION__;
     }
 }
