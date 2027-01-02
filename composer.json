@@ -91,7 +91,7 @@
     "require-dev": {
         "balbuf/composer-git-merge-driver": "^1.1",
         "eventum/rpc": "^4.3.0",
-        "jasig/phpcas": "~1.3.3",
+        "jasig/phpcas": "^1.6",
         "maximebf/debugbar": "1.*",
         "rector/rector": "^1.2",
         "sentry/sentry": "^1.7",
