@@ -35,7 +35,6 @@ class MarkdownTest extends TestCase
 
     public function testHelpRenderingIsIsolated(): void
     {
-        $this->markTestSkipped("Help links and soft breaks share the block renderer.");
         $input = "See [FAQ](faq.md)\nnext line";
         $block = $this->container[MarkdownRendererInterface::RENDER_BLOCK];
         $regular = $block->render($input);
