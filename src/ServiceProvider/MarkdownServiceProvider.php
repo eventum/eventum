@@ -21,12 +21,12 @@ use Eventum\ServiceContainer;
 use Giberti\EmojiExtension\EmojiExtension;
 use HTMLPurifier;
 use HTMLPurifier_HTML5Config;
-use League\CommonMark\Block\Element\FencedCode;
-use League\CommonMark\Environment;
+use League\CommonMark\Environment\Environment;
 use League\CommonMark\Event\DocumentParsedEvent;
 use League\CommonMark\Extension\Attributes\AttributesExtension;
 use League\CommonMark\Extension\Autolink\AutolinkExtension;
-use League\CommonMark\Extension\CommonMarkCoreExtension;
+use League\CommonMark\Extension\CommonMark\CommonMarkCoreExtension;
+use League\CommonMark\Extension\CommonMark\Node\Block\FencedCode;
 use League\CommonMark\Extension\Footnote\FootnoteExtension;
 use League\CommonMark\Extension\HeadingPermalink\HeadingPermalinkExtension;
 use League\CommonMark\Extension\InlinesOnly\InlinesOnlyExtension;
@@ -34,6 +34,7 @@ use League\CommonMark\Extension\Mention\MentionExtension;
 use League\CommonMark\Extension\Table\TableExtension;
 use League\CommonMark\Extension\TaskList\TaskListExtension;
 use League\CommonMark\MarkdownConverter;
+use League\CommonMark\Util\HtmlFilter;
 use Misc;
 use Pimple\Container;
 use Pimple\ServiceProviderInterface;
@@ -73,12 +74,15 @@ class MarkdownServiceProvider implements ServiceProviderInterface
                 'inner_separator' => "\n",
                 'soft_break' => "<br />\n",
             ],
-            'html_input' => Environment::HTML_INPUT_ALLOW,
+            'html_input' => HtmlFilter::ALLOW,
             'allow_unsafe_links' => false,
             'max_nesting_level' => self::MAX_NESTING_LEVEL,
             'heading_permalink' => [
                 'symbol' => '¶',
                 'insert' => 'after',
+                'id_prefix' => '',
+                'fragment_prefix' => '',
+                'aria_hidden' => false,
             ],
 
             // https://commonmark.thephpleague.com/2.x/extensions/mentions/
@@ -98,17 +102,14 @@ class MarkdownServiceProvider implements ServiceProviderInterface
             $environment->addExtension(new CommonMarkCoreExtension());
 
             // Add mermaid integration
-            $environment->addEventListener(DocumentParsedEvent::class, static function (DocumentParsedEvent $e) {
-                $walker = $e->getDocument()->walker();
-
-                while ($event = $walker->next()) {
-                    $node = $event->getNode();
-                    if (!$event->isEntering() || !($node instanceof FencedCode) || $node->getInfo() !== 'mermaid') {
+            $environment->addEventListener(DocumentParsedEvent::class, static function (DocumentParsedEvent $e): void {
+                foreach ($e->getDocument()->iterator() as $node) {
+                    if (!$node instanceof FencedCode || $node->getInfo() !== 'mermaid') {
                         continue;
                     }
 
-                    $node->data['attributes']['class'] = 'mermaid';
-                    $node->data['attributes']['title'] = 'mermaid diagram';
+                    $node->data->set('attributes/class', 'mermaid');
+                    $node->data->set('attributes/title', 'mermaid diagram');
                 }
             });
         }

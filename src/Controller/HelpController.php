@@ -18,7 +18,7 @@ use Eventum\Config\Paths;
 use Eventum\Markdown\MarkdownRendererInterface;
 use Eventum\ServiceContainer;
 use League\CommonMark\Event\DocumentParsedEvent;
-use League\CommonMark\Inline\Element\Link;
+use League\CommonMark\Extension\CommonMark\Node\Inline\Link;
 
 class HelpController extends BaseController
 {

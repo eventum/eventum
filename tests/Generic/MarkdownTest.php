@@ -51,7 +51,6 @@ class MarkdownTest extends TestCase
 
     public function testMarkdownExtensions(): void
     {
-        $this->markTestSkipped("The renderer uses CommonMark 1 extension APIs.");
         $block = $this->container[MarkdownRendererInterface::RENDER_BLOCK];
         $html = $block->render("# Diagram\n\n```mermaid\ngraph TD\n```");
         $this->assertStringContainsString('href="#diagram"', $html);

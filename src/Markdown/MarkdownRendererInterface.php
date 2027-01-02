@@ -13,7 +13,7 @@
 
 namespace Eventum\Markdown;
 
-use League\CommonMark\EnvironmentInterface;
+use League\CommonMark\Environment\EnvironmentInterface;
 
 interface MarkdownRendererInterface
 {

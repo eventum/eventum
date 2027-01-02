@@ -14,7 +14,7 @@
 namespace Eventum\Markdown;
 
 use HTMLPurifier;
-use League\CommonMark\EnvironmentInterface;
+use League\CommonMark\Environment\EnvironmentInterface;
 use League\CommonMark\MarkdownConverter;
 
 final class MarkdownRenderer implements MarkdownRendererInterface
@@ -36,7 +36,7 @@ final class MarkdownRenderer implements MarkdownRendererInterface
             return $text;
         }
 
-        $html = $this->converter->convertToHtml($text);
+        $html = $this->converter->convert($text)->getContent();
         $html = $this->purifier->purify($html);
 
         return $html;
