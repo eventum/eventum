@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "666dd5fe482568237aa5a70bc43cc12c",
+    "content-hash": "273969460845429670e0ea001b3a3c9d",
     "packages": [
         {
             "name": "cakephp/core",
@@ -315,32 +315,32 @@
         },
         {
             "name": "concretecms/monolog-cascade",
-            "version": "0.5.3",
+            "version": "0.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/concretecms/monolog-cascade.git",
-                "reference": "034f018e9814c7a057ad2f64242f25e07aaad174"
+                "reference": "2b9836dfab90148e6ae77b62967149329d96fd7d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/concretecms/monolog-cascade/zipball/034f018e9814c7a057ad2f64242f25e07aaad174",
-                "reference": "034f018e9814c7a057ad2f64242f25e07aaad174",
+                "url": "https://api.github.com/repos/concretecms/monolog-cascade/zipball/2b9836dfab90148e6ae77b62967149329d96fd7d",
+                "reference": "2b9836dfab90148e6ae77b62967149329d96fd7d",
                 "shasum": ""
             },
             "require": {
                 "monolog/monolog": "^1.13",
-                "php": "^5.3.9 || ^7.0",
+                "php": "^7.3 || ^8.0",
                 "symfony/config": "^2.7 || ^3.0 || ^4.0 || ^5.0",
                 "symfony/options-resolver": "^2.7 || ^3.0 || ^4.0 || ^5.0",
                 "symfony/serializer": "^2.7 || ^3.0 || ^4.0 || ^5.0",
-                "symfony/yaml": "^2.7 || ^3.0 || ^4.0 || ^5.0"
+                "symfony/yaml": "^3.0 || ^4.0 || ^5.0"
             },
             "require-dev": {
-                "mikey179/vfsstream": "^1.6",
-                "php-coveralls/php-coveralls": "^1.0",
-                "phpunit/phpcov": "^2.0",
-                "phpunit/phpunit": "^4.8",
-                "squizlabs/php_codesniffer": "^2.5"
+                "mikey179/vfsstream": "^1.6.7",
+                "php-coveralls/php-coveralls": "^v2.4.3",
+                "phpunit/phpcov": "^8.2.0",
+                "phpunit/phpunit": "^9",
+                "squizlabs/php_codesniffer": "^3.6.0"
             },
             "type": "library",
             "extra": {
@@ -362,6 +362,10 @@
                     "name": "Raphaël Antonmattei",
                     "email": "rantonmattei@theorchard.com",
                     "homepage": "https://github.com/rantonmattei"
+                },
+                {
+                    "name": "Korvin Szanto",
+                    "email": "korvin@portlandlabs.com"
                 }
             ],
             "description": "Monolog extension to configure multiple loggers in the blink of an eye and access them from anywhere",
@@ -376,9 +380,9 @@
                 "monolog utils"
             ],
             "support": {
-                "source": "https://github.com/concretecms/monolog-cascade/tree/0.5.3"
+                "source": "https://github.com/concretecms/monolog-cascade/tree/0.6.0"
             },
-            "time": "2020-09-12T14:44:09+00:00"
+            "time": "2021-11-03T17:51:35+00:00"
         },
         {
             "name": "defuse/php-encryption",
