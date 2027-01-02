@@ -13,11 +13,12 @@
 
 namespace Eventum\Markdown;
 
-use League\CommonMark\EnvironmentInterface;
+use League\CommonMark\Environment\EnvironmentInterface;
 
 interface MarkdownRendererInterface
 {
     public const RENDER_BLOCK = self::class . '::block';
+    public const RENDER_HELP = self::class . '::help';
     public const RENDER_INLINE = self::class . '::inline';
 
     public function render(string $text): string;

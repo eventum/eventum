@@ -24,12 +24,42 @@ use Pimple\Container;
  */
 class MarkdownTest extends TestCase
 {
-    /** @var MarkdownRendererInterface */
-    private $renderer;
+    /** @var Container */
+    private $container;
 
     public function setUp(): void
     {
-        $this->renderer = $this->getRenderer();
+        $this->container = new Container();
+        $this->container->register(new MarkdownServiceProvider());
+    }
+
+    public function testHelpRenderingIsIsolated(): void
+    {
+        $input = "See [FAQ](faq.md)\nnext line";
+        $block = $this->container[MarkdownRendererInterface::RENDER_BLOCK];
+        $regular = $block->render($input);
+        $this->assertStringContainsString('href="faq.md"', $regular);
+        $this->assertStringContainsString('<br>', $regular);
+
+        $help = $this->container[MarkdownRendererInterface::RENDER_HELP];
+        $html = $help->render($input);
+        $this->assertStringContainsString('href="help.php?topic=faq"', $html);
+        $this->assertStringNotContainsString('<br>', $html);
+        $this->assertSame($regular, $block->render($input));
+    }
+
+    public function testMarkdownExtensions(): void
+    {
+        $block = $this->container[MarkdownRendererInterface::RENDER_BLOCK];
+        $html = $block->render("# Diagram\n\n```mermaid\ngraph TD\n```");
+        $this->assertStringContainsString('href="#diagram"', $html);
+        $this->assertStringContainsString('class="mermaid language-mermaid"', $html);
+        $this->assertStringContainsString('title="mermaid diagram"', $html);
+
+        $inline = $this->container[MarkdownRendererInterface::RENDER_INLINE];
+        $html = $inline->render('# Launch :rocket:');
+        $this->assertStringContainsString('# Launch', $html);
+        $this->assertStringContainsString('<span class="emoji" title="rocket">🚀</span>', $html);
     }
 
     /**
@@ -38,7 +68,7 @@ class MarkdownTest extends TestCase
      */
     public function testMarkdown(string $input, string $expected): void
     {
-        $rendered = $this->renderer->render($input);
+        $rendered = $this->container[MarkdownRendererInterface::RENDER_BLOCK]->render($input);
         $this->assertEquals($expected, $rendered);
     }
 
@@ -62,13 +92,5 @@ class MarkdownTest extends TestCase
                 $this->readDataFile("markdown/$testName.html"),
             ];
         }
-    }
-
-    private function getRenderer(): MarkdownRendererInterface
-    {
-        $container = new Container();
-        $container->register(new MarkdownServiceProvider());
-
-        return $container[MarkdownRendererInterface::RENDER_BLOCK];
     }
 }

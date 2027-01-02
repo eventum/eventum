@@ -15,7 +15,7 @@ namespace Eventum\Markdown\CommonMark;
 
 use League\CommonMark\Extension\Mention\Generator\MentionGeneratorInterface;
 use League\CommonMark\Extension\Mention\Mention;
-use League\CommonMark\Inline\Element\AbstractInline;
+use League\CommonMark\Node\Inline\AbstractInline;
 
 class UserMentionGenerator implements MentionGeneratorInterface
 {
@@ -42,7 +42,7 @@ class UserMentionGenerator implements MentionGeneratorInterface
         $mention->setUrl($link);
 
         $title = ev_gettext('View %s issues', $user->getFullName());
-        $mention->data['title'] = $title;
+        $mention->setTitle($title);
 
         return $mention;
     }
