@@ -5,6 +5,6 @@
 # $ git config --add include.path $(git rev-parse --show-toplevel)/.gitconfig
 
 [blame]
-	ignoreRevsFile = .gitconfig
+	ignoreRevsFile = .git-blame-ignore-revs
 
 # vim:ft=gitconfig
