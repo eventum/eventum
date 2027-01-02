@@ -97,7 +97,7 @@ class LoginFormAuthenticator extends AbstractFormLoginAuthenticator
     public function getUser($credentials, UserProviderInterface $userProvider): UserInterface
     {
         if (!$this->auth->userExists($credentials['email'])) {
-            throw new UsernameNotFoundException(null, AuthException::UNKNOWN_USER);
+            throw new UsernameNotFoundException('User not found.', AuthException::UNKNOWN_USER);
         }
 
         // Fetch with AuthProvider, to support login and email
