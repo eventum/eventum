@@ -136,7 +136,7 @@ class TextMessage
                 // avoid treating forwarded messages as attachments
                 $is_attachment |= ($disposition === 'inline' && $contentType !== 'message/rfc822');
                 // handle inline images
-                $type = current(explode('/', $contentType));
+                $type = current(explode('/', $contentType ?? ''));
                 $is_attachment |= $type === 'image';
 
                 if (!$is_attachment) {

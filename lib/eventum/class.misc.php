@@ -147,7 +147,7 @@ class Misc
      */
     public static function trim($mixed)
     {
-        $converter = static fn($str) => trim($str);
+        $converter = static fn($str) => trim($str ?? '');
 
         return self::walk($mixed, $converter);
     }
