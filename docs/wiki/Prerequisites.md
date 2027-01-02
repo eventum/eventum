@@ -3,7 +3,7 @@
 You will need:
 
 -   A Webserver that is capable of handling PHP scripts (i.e [Apache HTTPD Server](https://httpd.apache.org/))
--   [PHP](https://php.net) 7.3.x with the following extensions
+-   [PHP](https://php.net) 7.4-8.3 with the following extensions
     -   ctype
     -   date (builtin)
     -   pcre (builtin)
