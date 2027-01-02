@@ -47,7 +47,7 @@
         "laminas/laminas-config": "^3.3",
         "laminas/laminas-mail": "^2.14",
         "laminas/laminas-servicemanager": "^3.4",
-        "league/commonmark": "^1.5.4",
+        "league/commonmark": "^2.13",
         "league/flysystem": "^1.0",
         "league/html-to-markdown": "^5.1.1",
         "liberationfonts/liberation-fonts": "*",
