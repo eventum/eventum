@@ -18,6 +18,7 @@ use Eventum;
 use Eventum\Db\DatabaseException;
 use PDO;
 use PDOException;
+use PDOStatement;
 use UnexpectedValueException;
 
 class PdoAdapter implements AdapterInterface
@@ -50,21 +51,41 @@ class PdoAdapter implements AdapterInterface
 
     public function fetchAssoc($query, $params = [], $fetchMode = AdapterInterface::DB_FETCHMODE_DEFAULT)
     {
-        $flags = PDO::FETCH_GROUP | PDO::FETCH_UNIQUE;
-        if ($fetchMode === AdapterInterface::DB_FETCHMODE_ASSOC) {
-            $flags |= PDO::FETCH_ASSOC;
-        } elseif ($fetchMode === AdapterInterface::DB_FETCHMODE_DEFAULT) {
-            $flags |= PDO::FETCH_NUM;
-        } else {
+        $assoc = $fetchMode === AdapterInterface::DB_FETCHMODE_ASSOC;
+        if (!$assoc && $fetchMode !== AdapterInterface::DB_FETCHMODE_DEFAULT) {
             throw new UnexpectedValueException(__FUNCTION__ . ' unsupported fetchmode: ' . $fetchMode);
         }
 
-        return $this->fetchAll($query, $params, $flags);
+        $stmt = $this->executeStatement($query, $params);
+        $columns = [];
+        if ($assoc) {
+            // FETCH_ASSOC would overwrite the key if a later column has the same name.
+            for ($i = 1, $count = $stmt->columnCount(); $i < $count; ++$i) {
+                $columns[] = $stmt->getColumnMeta($i)['name'];
+            }
+        }
+
+        $rows = [];
+        while (($row = $stmt->fetch(PDO::FETCH_NUM)) !== false) {
+            $key = array_shift($row);
+            $rows[$key] = $columns ? array_combine($columns, $row) : $row;
+        }
+
+        return $rows;
     }
 
     public function getPair($query, $params = [])
     {
-        return $this->fetchAll($query, $params, PDO::FETCH_KEY_PAIR);
+        $stmt = $this->executeStatement($query, $params);
+        $pairs = [];
+        while (($row = $stmt->fetch(PDO::FETCH_NUM)) !== false) {
+            if (count($row) !== 2) {
+                throw new UnexpectedValueException('getPair() requires exactly two columns');
+            }
+            $pairs[$row[0]] = $row[1];
+        }
+
+        return $pairs;
     }
 
     public function getColumn($query, $params = [])
@@ -156,6 +177,11 @@ class PdoAdapter implements AdapterInterface
      */
     private function fetchAll($query, $params, $fetchmode)
     {
+        return $this->executeStatement($query, $params)->fetchAll($fetchmode);
+    }
+
+    private function executeStatement(string $query, array $params): PDOStatement
+    {
         $stmt = $this->db->prepare($query);
         $this->convertParams($params);
         try {
@@ -164,7 +190,7 @@ class PdoAdapter implements AdapterInterface
             throw new DatabaseException($e->getMessage(), $e->getCode(), $e);
         }
 
-        return $stmt->fetchAll($fetchmode);
+        return $stmt;
     }
 
     /**

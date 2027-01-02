@@ -16,6 +16,7 @@ namespace Eventum\Test\Db;
 use DB_Helper;
 use Eventum\Db\Adapter\AdapterInterface;
 use Eventum\Test\TestCase;
+use UnexpectedValueException;
 
 /**
  * Test DB layer to work as expected
@@ -177,6 +178,54 @@ class DbTest extends TestCase
             6 => 'killed',
         ];
         $this->assertEquals($exp, $res);
+    }
+
+    public function testIndexedResults(): void
+    {
+        $sql = "SELECT k, v FROM (
+            SELECT 1 AS pos, 'item' AS k, 'first' AS v
+            UNION ALL SELECT 2, '0', NULL
+            UNION ALL SELECT 3, 'item', ?
+        ) AS fixtures ORDER BY pos";
+        $params = ['value' => 'last'];
+
+        $this->assertSame(['item' => 'last', 0 => null], $this->db->getPair($sql, $params));
+        $this->assertSame(['item' => ['last'], 0 => [null]], $this->db->fetchAssoc($sql, $params));
+        $this->assertSame(
+            ['item' => ['v' => 'last'], 0 => ['v' => null]],
+            $this->db->fetchAssoc($sql, $params, AdapterInterface::DB_FETCHMODE_ASSOC)
+        );
+        $this->assertSame([], $this->db->fetchAssoc('SELECT 1, 2 LIMIT 0'));
+        $this->assertSame([], $this->db->fetchAssoc('SELECT 1, 2 LIMIT 0', [], AdapterInterface::DB_FETCHMODE_ASSOC));
+    }
+
+    public function testFetchAssocKeepsColumnsNamedLikeTheKey(): void
+    {
+        $sql = "SELECT 'key' AS id, 'value' AS id, 'extra' AS `7`";
+        $this->assertSame(
+            ['key' => ['id' => 'value', 7 => 'extra']],
+            $this->db->fetchAssoc($sql, [], AdapterInterface::DB_FETCHMODE_ASSOC)
+        );
+    }
+
+    public function testFetchAssocRejectsUnsupportedModeBeforeExecution(): void
+    {
+        $this->expectException(UnexpectedValueException::class);
+        $this->db->fetchAssoc('invalid SQL', [], -1);
+    }
+
+    /** @dataProvider invalidPairColumns */
+    public function testGetPairRequiresTwoColumnsForNonEmptyResults(string $sql): void
+    {
+        $this->assertSame([], $this->db->getPair($sql . ' LIMIT 0'));
+        $this->expectException(UnexpectedValueException::class);
+        $this->expectExceptionMessage('getPair() requires exactly two columns');
+        $this->db->getPair($sql);
+    }
+
+    public function invalidPairColumns(): array
+    {
+        return [['SELECT 1'], ['SELECT 1, 2, 3']];
     }
 
     /** @group getColumn */
