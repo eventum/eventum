@@ -33,7 +33,7 @@
         "ext-session": "*",
         "ext-spl": "*",
         "ext-xml": "*",
-        "concretecms/monolog-cascade": "^0.5.0",
+        "concretecms/monolog-cascade": "^0.6.0",
         "defuse/php-encryption": "^2.1",
         "doctrine/cache": "1.11.*",
         "doctrine/dbal": "^2.13.9",
