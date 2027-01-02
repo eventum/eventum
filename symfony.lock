@@ -14,9 +14,6 @@
     "cakephp/utility": {
         "version": "4.1.0"
     },
-    "container-interop/container-interop": {
-        "version": "1.2.0"
-    },
     "defuse/php-encryption": {
         "version": "v2.2.1"
     },
