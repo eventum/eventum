@@ -81,12 +81,12 @@ class MarkdownServiceProvider implements ServiceProviderInterface
                 'insert' => 'after',
             ],
 
-            // https://commonmark.thephpleague.com/1.5/extensions/mentions/
+            // https://commonmark.thephpleague.com/2.x/extensions/mentions/
             'mentions' => [
                 'eventum_handle' => [
                     'prefix' => '@',
-                    'pattern' => '^[a-z0-9_]{1,255}(?!\w)',
-                    'generator' => new UserMentionGenerator(Setup::getBaseUrl()),
+                    'pattern' => '[a-z0-9_]{1,255}(?!\w)',
+                    'generator' => new UserMentionGenerator(Setup::getBaseUrl() ?? ''),
                 ],
             ],
         ];
