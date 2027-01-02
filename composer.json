@@ -41,7 +41,7 @@
         "doctrine/orm": "^2.7.3",
         "enrise/urihelper": "^1.0",
         "ezyang/htmlpurifier": "^4.10",
-        "giberti/commonmark-emoji-extension": "^0.2.0",
+        "giberti/commonmark-emoji-extension": "^1.4.1",
         "glen/filename-normalizer": "^2.0",
         "horde/text_flowed": "^3.0",
         "laminas/laminas-config": "^3.3",

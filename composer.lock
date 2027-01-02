@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "65b8a10f277aa51b252c6cd8bbe68909",
+    "content-hash": "ba099834c136f091f59fa0a4d0e5c256",
     "packages": [
         {
             "name": "cakephp/core",
@@ -1818,25 +1818,25 @@
         },
         {
             "name": "giberti/commonmark-emoji-extension",
-            "version": "0.2",
+            "version": "1.4.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/giberti/commonmark-emoji-extension.git",
-                "reference": "5be21de92f78227df3c65409b20b530feaf14397"
+                "reference": "995a93fbf7817a8e331d032469d17d3a227bcc20"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/giberti/commonmark-emoji-extension/zipball/5be21de92f78227df3c65409b20b530feaf14397",
-                "reference": "5be21de92f78227df3c65409b20b530feaf14397",
+                "url": "https://api.github.com/repos/giberti/commonmark-emoji-extension/zipball/995a93fbf7817a8e331d032469d17d3a227bcc20",
+                "reference": "995a93fbf7817a8e331d032469d17d3a227bcc20",
                 "shasum": ""
             },
             "require": {
-                "giberti/emoji-data": "^0.1",
-                "php": "^7.2"
+                "giberti/emoji-data": "^1.4",
+                "php": "^7.4|^8.0"
             },
             "require-dev": {
-                "league/commonmark": "^1.5",
-                "phpunit/phpunit": "^8.5"
+                "league/commonmark": "^2.4",
+                "phpunit/phpunit": "^9.6|^10.0|^11.0"
             },
             "type": "library",
             "autoload": {
@@ -1845,31 +1845,38 @@
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Adds emoji support for CommonMark",
             "support": {
                 "issues": "https://github.com/giberti/commonmark-emoji-extension/issues",
-                "source": "https://github.com/giberti/commonmark-emoji-extension/tree/0.2"
+                "source": "https://github.com/giberti/commonmark-emoji-extension/tree/1.4.1"
             },
-            "time": "2020-10-27T11:09:10+00:00"
+            "time": "2026-01-30T15:33:10+00:00"
         },
         {
             "name": "giberti/emoji-data",
-            "version": "v0.1",
+            "version": "1.4.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/giberti/emoji-data.git",
-                "reference": "f07a1d0dee6453d076bbc8ce89c68856d8cabdde"
+                "reference": "538ee3e876ca24bc38555a8841db6864e324af47"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/giberti/emoji-data/zipball/f07a1d0dee6453d076bbc8ce89c68856d8cabdde",
-                "reference": "f07a1d0dee6453d076bbc8ce89c68856d8cabdde",
+                "url": "https://api.github.com/repos/giberti/emoji-data/zipball/538ee3e876ca24bc38555a8841db6864e324af47",
+                "reference": "538ee3e876ca24bc38555a8841db6864e324af47",
                 "shasum": ""
             },
+            "require": {
+                "php": "^7.3 || ^8.0"
+            },
             "require-dev": {
-                "nicmart/tree": "^0.3.0",
-                "php": "^7.3",
-                "phpunit/phpunit": "^9.3",
-                "twig/twig": "^3.0"
+                "ext-iconv": "*",
+                "nicmart/tree": "^0.3",
+                "phpunit/phpunit": "^9.6",
+                "twig/twig": "^3.15"
             },
             "type": "library",
             "autoload": {
@@ -1878,11 +1885,15 @@
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "PHP classes with constant to multibyte emoji characters",
             "support": {
                 "issues": "https://github.com/giberti/emoji-data/issues",
-                "source": "https://github.com/giberti/emoji-data/tree/v0.1"
+                "source": "https://github.com/giberti/emoji-data/tree/1.4.1"
             },
-            "time": "2020-09-26T21:23:18+00:00"
+            "time": "2026-01-29T11:36:53+00:00"
         },
         {
             "name": "glen/filename-normalizer",
