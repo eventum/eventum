@@ -15,14 +15,14 @@ namespace Eventum\Extension;
 
 use Eventum\Controller\ScmPingController;
 use Eventum\Extension\Provider\ExtensionProvider;
-use Eventum\Extension\Provider\RouteProvider;
+use Eventum\Extension\Provider\RoutingConfiguratorProvider;
 use Eventum\Logger\LoggerTrait;
 use Eventum\ServiceContainer;
-use Symfony\Component\Routing\RouteCollectionBuilder;
+use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
 
 class ScmExtension implements
     ExtensionProvider,
-    RouteProvider
+    RoutingConfiguratorProvider
 {
     use LoggerTrait;
 
@@ -35,10 +35,11 @@ class ScmExtension implements
         $this->enabled = $config['scm_integration'] === 'enabled';
     }
 
-    public function configureRoutes(RouteCollectionBuilder $routes): void
+    public function configureRoutes(RoutingConfigurator $routes): void
     {
         $routes
-            ->add('/scm_ping.php', ScmPingController::class . '::defaultAction', 'scm_ping')
-            ->setMethods('POST');
+            ->add('scm_ping', '/scm_ping.php')
+            ->controller([ScmPingController::class, 'defaultAction'])
+            ->methods(['POST']);
     }
 }

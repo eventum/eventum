@@ -19,6 +19,7 @@ interface RouteProvider extends ExtensionProvider
 {
     /**
      * @since 3.8.1
+     * @since 3.11.0 Unused, use RoutingConfiguratorProvider
      */
     public function configureRoutes(RouteCollectionBuilder $routes): void;
 }
