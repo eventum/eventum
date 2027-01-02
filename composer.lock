@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3db40cfcbf26ffc3fd6159f1944924bf",
+    "content-hash": "7cd7c6c042a0ca500a9192011562ab2b",
     "packages": [
         {
             "name": "cakephp/core",
