@@ -42,6 +42,10 @@ $phinx = [
     // http://docs.phinx.org/en/latest/configuration.html#custom-migration-base
     'migration_base_class' => AbstractMigration::class,
 
+    'feature_flags' => [
+        'column_null_default' => false,
+    ],
+
     'environments' => [
         'default_migration_table' => 'phinxlog',
         'default_environment' => 'production',
